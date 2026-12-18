@@ -333,7 +333,7 @@
     #splash-screen {
       position: fixed;
       inset: 0;
-      background: var(--bg-base);
+      background: #000000;
       z-index: 120;
       display: flex;
       flex-direction: column;
@@ -418,12 +418,8 @@
 
   <!-- Splash -->
   <div id="splash-screen" role="button" tabindex="0">
-    <div class="text-center select-none">
-      <div class="text-4xl font-extrabold tracking-tight flex items-center justify-center gap-1">
-        <span class="text-white">AI</span>
-        <span style="color: var(--pink-brand);">office</span>
-      </div>
-      <p class="mt-2 text-[11px] text-[#989db0]">무광고 통합 문서 · 용량정리 · 생활 도구</p>
+    <div class="text-center select-none px-6 flex flex-col items-center">
+      <img src="data:image/webp;base64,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" alt="AI office" style="width: min(36vw, 170px); height: auto; display: block;" draggable="false" />
     </div>
     <p class="absolute bottom-10 text-[10px] text-[#70758a]">터치하여 바로 시작</p>
   </div>
@@ -880,7 +876,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-[14px] font-bold text-white">전체 메뉴</h3>
-          <p class="text-[10.5px] text-[#989db0]">로그인 없이 모든 기능을 바로 실행하세요</p>
+          <p class="text-[10.5px] text-[#989db0]">로그인 없이 바로 사용하거나 계정으로 동기화하세요</p>
         </div>
         <button data-close-sheet="sheet-menu" class="p-1.5 rounded-full bg-white/[0.06] text-[#b7bccb]"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
@@ -909,6 +905,14 @@
         <div class="pt-1 divide-y divide-white/[0.06] rounded-xl bg-white/[0.03] border border-white/[0.06] overflow-hidden text-[11.5px]">
           <button data-sheet-act="open-analysis" class="w-full px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04]"><span>굿노트·폴라리스 반영 기준</span><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#82879a]"></i></button>
           <button data-sheet-act="open-pricing" class="w-full px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04]"><span>투명 요금 안내 (다크패턴 0건)</span><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#82879a]"></i></button>
+          <button data-sheet-act="open-account" class="w-full px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04]">
+            <span>계정 · 로그인 관리</span>
+            <span class="flex items-center gap-1.5">
+              <span id="menu-account-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#989db0]">미로그인</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#82879a]"></i>
+            </span>
+          </button>
+          <button data-sheet-act="open-privacy" class="w-full px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04]"><span>개인정보처리방침 · 권한 안내</span><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#82879a]"></i></button>
         </div>
       </div>
     </div>
@@ -1043,6 +1047,101 @@
       <div class="flex justify-end gap-2">
         <button data-close-sheet="sheet-confirm-delete" class="px-3 py-1.5 rounded-lg bg-white/10 text-[11px]">취소</button>
         <button id="confirm-delete-exec-btn" class="btn-pink-glass px-4 py-1.5 rounded-lg text-[11px] font-semibold">영구 삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Modal: 계정 · 자동 로그인 (Apple · Google 심사 대응) -->
+  <div id="sheet-account" class="sheet-backdrop">
+    <div class="sheet-panel space-y-4">
+      <div class="sheet-handle"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-[14px] font-bold text-white">계정 · 자동 로그인</h3>
+          <p class="text-[10.5px] text-[#989db0]">로그인 없이도 모든 기능을 이용할 수 있습니다</p>
+        </div>
+        <button data-close-sheet="sheet-account" class="p-1.5 rounded-full bg-white/[0.06] text-[#b7bccb]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- Logged-out state -->
+      <div id="auth-logged-out" class="space-y-2.5">
+        <button id="btn-login-apple" class="w-full py-2.5 px-4 rounded-xl bg-white text-black font-semibold text-[12.5px] flex items-center justify-center gap-2 hover:bg-white/90 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+          <span>Apple로 로그인</span>
+        </button>
+        <button id="btn-login-google" class="w-full py-2.5 px-4 rounded-xl bg-[#262836] border border-white/[0.12] text-white font-semibold text-[12.5px] flex items-center justify-center gap-2 hover:bg-[#2f3244] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.27-.97 2.34-2.06 3.06l3.33 2.58c1.94-1.79 3.06-4.42 3.06-7.54 0-.72-.06-1.42-.19-2.08H12z"/><path fill="#4285F4" d="M12 22c2.78 0 5.12-.92 6.82-2.5l-3.33-2.58c-.92.62-2.1.99-3.49.99-2.68 0-4.95-1.81-5.76-4.24H2.8v2.66C4.49 19.69 7.98 22 12 22z"/><path fill="#FBBC05" d="M6.24 13.67A5.99 5.99 0 0 1 5.92 12c0-.58.11-1.15.32-1.67V7.67H2.8A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.49l3.16-2.82z"/><path fill="#34A853" d="M12 6.09c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.11 3.02 14.78 2 12 2 7.98 2 4.49 4.31 2.8 7.67l3.44 2.66C7.05 7.9 9.32 6.09 12 6.09z"/></svg>
+          <span>Google로 로그인</span>
+        </button>
+
+        <label class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] cursor-pointer text-[11.5px] text-[#c9cddb]">
+          <span>자동 로그인 유지 (세션 저장)</span>
+          <input id="auto-login-toggle" type="checkbox" checked class="accent-[#fe4275] w-4 h-4" />
+        </label>
+        <p class="text-[10px] text-[#82879a] leading-relaxed px-0.5">
+          현재 웹 미리보기에서는 기기 내 세션으로 시뮬레이션됩니다. 스토어 출시 빌드 연결 시 Firebase Auth / Supabase Auth와 기기 보안 저장소(iOS Keychain · Android Keystore)로 자동 전환됩니다.
+        </p>
+      </div>
+
+      <!-- Logged-in state -->
+      <div id="auth-logged-in" class="hidden space-y-3">
+        <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] space-y-1">
+          <div class="flex items-center justify-between">
+            <span id="auth-provider-label" class="text-[11px] font-bold" style="color:var(--pink-text);">Apple 계정</span>
+            <span id="auth-session-pill" class="text-[9.5px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">자동 로그인 유지 중</span>
+          </div>
+          <p id="auth-user-email" class="text-[12.5px] font-semibold text-white">user@example.com</p>
+          <p id="auth-login-time" class="text-[10px] text-[#82879a]">로그인 시각: -</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-logout" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[12px] font-semibold text-white transition">로그아웃</button>
+          <button id="btn-open-delete-account" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[12px] font-semibold text-rose-300 transition">계정 삭제(탈퇴)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Modal: 계정 삭제 확인 (App Store · Google Play 필수) -->
+  <div id="sheet-confirm-delete-account" class="sheet-backdrop">
+    <div class="sheet-panel space-y-3">
+      <div class="sheet-handle"></div>
+      <h3 class="text-[13.5px] font-bold text-rose-300">정말 계정을 삭제(탈퇴)할까요?</h3>
+      <p class="text-[11.5px] text-[#c7cbd8] leading-relaxed">
+        계정 정보와 저장된 자동 로그인 세션이 즉시 영구 삭제되며 복원할 수 없습니다. 로컬 문서·도구 기능은 탈퇴 후에도 로그인 없이 계속 이용 가능합니다.
+      </p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button data-close-sheet="sheet-confirm-delete-account" class="px-3 py-1.5 rounded-lg bg-white/10 text-[11px]">취소</button>
+        <button id="btn-confirm-delete-account" class="px-4 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-[11px] font-semibold transition">계정 삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Modal: 개인정보처리방침 · 권한 안내 (App Store · Google Play 필수) -->
+  <div id="sheet-privacy" class="sheet-backdrop">
+    <div class="sheet-panel space-y-3">
+      <div class="sheet-handle"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-[14px] font-bold text-white">개인정보처리방침 · 권한 안내</h3>
+        <button data-close-sheet="sheet-privacy" class="p-1.5 rounded-full bg-white/[0.06] text-[#b7bccb]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2.5 text-[11.5px] text-[#c9cddb] leading-relaxed max-h-[55vh] overflow-y-auto pr-1">
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+          <div class="font-semibold text-white mb-1">1. 수집하는 정보 (최소 수집 원칙)</div>
+          <p class="text-[#989db0]">핵심 기능은 로그인 없이 동작합니다. 선택형 로그인(Apple · Google) 이용 시에만 계정 식별자와 이메일(Apple 비공개 릴레이 포함)을 인증 목적으로 처리합니다.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+          <div class="font-semibold text-white mb-1">2. 기기 접근 권한 (모두 선택)</div>
+          <p class="text-[#989db0]">• 카메라: 손거울·문서 스캔 시에만 요청<br>• 사진·파일: 용량정리 및 문서 열기 시에만 요청<br>권한을 거부하셔도 다른 기능은 정상 작동합니다.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+          <div class="font-semibold text-white mb-1">3. 자동 로그인 및 보안 저장</div>
+          <p class="text-[#989db0]">네이티브 출시 빌드에서는 인증 서비스(Firebase Auth / Supabase Auth)를 통해 iOS Keychain 및 Android Keystore에 암호화된 토큰만 저장해 자동 로그인을 유지합니다.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+          <div class="font-semibold text-white mb-1">4. 계정 삭제(탈퇴) 방법</div>
+          <p class="text-[#989db0]">앱 내 <strong>전체 메뉴 → 계정 · 로그인 관리 → 계정 삭제(탈퇴)</strong>에서 즉시 삭제할 수 있으며, 스토어 출시 시 웹 삭제 요청 페이지도 함께 제공됩니다.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1499,12 +1598,85 @@
       }));
     }
 
+
+    // Store-compliant Auth Adapter (Ready for Firebase Auth / Supabase Auth)
+    const AUTH_KEY = 'ai_office_auth_session_v1';
+    function getAuthSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+    function saveAuthSession(session, persist) {
+      localStorage.removeItem(AUTH_KEY);
+      sessionStorage.removeItem(AUTH_KEY);
+      if (!session) return;
+      (persist ? localStorage : sessionStorage).setItem(AUTH_KEY, JSON.stringify(session));
+    }
+    function renderAuthUI() {
+      const s = getAuthSession();
+      const badge = document.getElementById('menu-account-badge');
+      const loggedOut = document.getElementById('auth-logged-out');
+      const loggedIn = document.getElementById('auth-logged-in');
+      if (!badge || !loggedOut || !loggedIn) return;
+      if (s) {
+        badge.textContent = s.provider;
+        badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold';
+        loggedOut.classList.add('hidden');
+        loggedIn.classList.remove('hidden');
+        document.getElementById('auth-provider-label').textContent = s.provider + ' 계정';
+        document.getElementById('auth-user-email').textContent = s.email;
+        document.getElementById('auth-login-time').textContent = '로그인 시각: ' + s.loggedInAt;
+        const pill = document.getElementById('auth-session-pill');
+        pill.textContent = s.autoLogin ? '자동 로그인 유지 중' : '이번 세션만 유지';
+      } else {
+        badge.textContent = '미로그인';
+        badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#989db0]';
+        loggedOut.classList.remove('hidden');
+        loggedIn.classList.add('hidden');
+      }
+    }
+    function signInWithProvider(provider) {
+      const autoLogin = document.getElementById('auto-login-toggle')?.checked !== false;
+      const now = new Date();
+      const ts = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      const session = {
+        provider,
+        email: provider === 'Apple' ? 'private-relay@privaterelay.appleid.com' : 'user@gmail.com',
+        autoLogin,
+        loggedInAt: ts
+      };
+      saveAuthSession(session, autoLogin);
+      renderAuthUI();
+      showToast(provider + ' 로그인 완료' + (autoLogin ? ' (자동 로그인 활성)' : ''));
+    }
+    function initAuth() {
+      renderAuthUI();
+      document.getElementById('btn-login-apple')?.addEventListener('click', () => signInWithProvider('Apple'));
+      document.getElementById('btn-login-google')?.addEventListener('click', () => signInWithProvider('Google'));
+      document.getElementById('btn-logout')?.addEventListener('click', () => {
+        saveAuthSession(null, true);
+        renderAuthUI();
+        showToast('로그아웃되었습니다');
+      });
+      document.getElementById('btn-open-delete-account')?.addEventListener('click', () => {
+        closeSheet('sheet-account');
+        openSheet('sheet-confirm-delete-account');
+      });
+      document.getElementById('btn-confirm-delete-account')?.addEventListener('click', () => {
+        saveAuthSession(null, true);
+        renderAuthUI();
+        closeSheet('sheet-confirm-delete-account');
+        showToast('계정 및 세션 정보가 삭제되었습니다');
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       const splash = document.getElementById('splash-screen');
       const hideSplash = () => splash.classList.add('hidden-splash');
       splash.addEventListener('click', hideSplash);
-      setTimeout(hideSplash, 780);
+      setTimeout(hideSplash, 1600);
 
       // Rotate the icon+label inside the 1:1 bottom-right circular button (sliding rightward)
       setInterval(tickLiveMenus, 2400);
@@ -1572,6 +1744,8 @@
         else if (a === 'tool-qr') { state.toolTab = 'qr'; switchView('tools'); syncToolTabs(); }
         else if (a === 'open-analysis') openSheet('sheet-analysis');
         else if (a === 'open-pricing') openSheet('sheet-pricing');
+        else if (a === 'open-account') { renderAuthUI(); openSheet('sheet-account'); }
+        else if (a === 'open-privacy') openSheet('sheet-privacy');
       }));
 
       // Docs handlers
@@ -1718,7 +1892,7 @@
         window.speechSynthesis.speak(u);
       });
 
-      initInkPad(); initSignPad(); initMechKeyboard(); drawQRCode('https://aioffice.app'); renderHomeStats(); renderDocs(); renderClean();
+      initAuth(); initInkPad(); initSignPad(); initMechKeyboard(); drawQRCode('https://aioffice.app'); renderHomeStats(); renderDocs(); renderClean();
     });
   </script>
 </body>
