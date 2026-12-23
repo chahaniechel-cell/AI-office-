@@ -1280,9 +1280,21 @@
           <div id="drawer-sub-account" class="drawer-sublist hidden">
             <button type="button" data-sheet-act="open-account" class="drawer-sub-btn"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>계정 · 로그인 관리</span></button>
             <button type="button" data-sheet-act="open-pricing" class="drawer-sub-btn"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>투명 요금 안내</span></button>
-            <button type="button" data-sheet-act="open-analysis" class="drawer-sub-btn"><i data-lucide="info" class="w-3.5 h-3.5"></i><span>앱 안내 · 기준</span></button>
             <button type="button" data-sheet-act="open-privacy" class="drawer-sub-btn"><i data-lucide="lock" class="w-3.5 h-3.5"></i><span>개인정보처리방침</span></button>
           </div>
+        </div>
+
+        <div class="my-2 border-t border-white/[0.06]"></div>
+
+        <div>
+          <button type="button" onclick="document.getElementById('sheet-menu')?.classList.remove('open'); window.AoAiChat && window.AoAiChat.openFaq()" class="drawer-row">
+            <span class="flex items-center gap-3"><i data-lucide="help-circle" class="w-[18px] h-[18px] shrink-0"></i><span>FAQ</span></span>
+            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9e9ea4]">자주묻는 질문</span>
+          </button>
+          <button type="button" onclick="document.getElementById('sheet-menu')?.classList.remove('open'); window.AoAiChat && window.AoAiChat.open()" class="drawer-row">
+            <span class="flex items-center gap-3"><i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0 text-[#38bdf8]"></i><span>AI 오피스 도우미</span></span>
+            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">상담창</span>
+          </button>
         </div>
       </div>
 
@@ -3149,7 +3161,8 @@
           const base = d.name.replace(/\.[^.]+$/, '');
           const txt = (d.content || []).join('\n');
           const mimeMap = { PDF: 'application/pdf', HWPX: 'text/html', DOCX: 'text/html', XLSX: 'text/csv;charset=utf-8;', PPTX: 'text/html', TXT: 'text/plain;charset=utf-8' };
-          const payload = tgt === 'TXT' ? txt : tgt === 'XLSX' ? (d.content || []).map(l => `"${l.replace(/"/g,'""')}"`).join('\n') : tgt === 'PDF' ? txt : `<html><body><h1>${escapeHtml(d.name)}</h1><pre>${escapeHtml(txt)}</pre></body></html>`;
+          const payload = tgt === 'TXT' ? txt : tgt === 'XLSX' ? (d.content || []).map(l => `"${l.replace(/"/g,'""')}"`).join('\n') : tgt === 'PDF' ? txt : `<html><body><h1>${escapeHtml(d.name)}</h1><pre>${escapeHtml(txt)}</pre>
+</body></html>`;
           downloadLocalFile(`${base}.${tgt.toLowerCase()}`, payload, mimeMap[tgt] || 'text/plain');
           showToast(`${tgt} 변환 · 다운로드 완료`);
         });
@@ -5492,5 +5505,274 @@
     </div>
   </div>
 
+
+<style id="ao-ai-chat-style">
+  .ao-ai-fab {
+    position: fixed; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    z-index: 95; width: 42px; height: 42px; border-radius: 50%;
+    border: 1.8px solid rgba(56, 189, 248, 0.78);
+    background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: #38bdf8; font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+    touch-action: none; user-select: none;
+  }
+  .ao-ai-fab:active { transform: scale(0.93); }
+  .ao-ai-panel, .ao-faq-panel {
+    display: none; position: fixed; inset: 0; z-index: 260;
+    background: #ffffff; flex-direction: column; color: #0f172a;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+  .ao-ai-panel.open, .ao-faq-panel.open { display: flex; }
+  .ao-ai-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+    background: #ffffff; border-bottom: 1px solid #f1f5f9; flex-shrink: 0;
+  }
+  .ao-ai-head-left { display: flex; align-items: center; gap: 8px; }
+  .ao-ai-back {
+    background: none; border: none; color: #0f172a; width: 30px; height: 30px;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer;
+  }
+  .ao-ai-title { font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+  .ao-ai-end {
+    display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px;
+    border-radius: 6px; border: 1px solid #3b82f6; background: #ffffff; color: #2563eb;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .ao-ai-msgs {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #ffffff; padding: 18px 16px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .ao-ai-avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 52%, #7c3aed 100%);
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.28);
+  }
+  .ao-ai-bot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 92%; }
+  .ao-ai-bot-txt { font-size: 13.8px; line-height: 1.62; color: #1e293b; white-space: pre-line; word-break: keep-all; }
+  .ao-ai-user-row { display: flex; justify-content: flex-end; }
+  .ao-ai-user-bub {
+    max-width: 82%; padding: 10px 14px; border-radius: 16px 16px 4px 16px;
+    background: #eff6ff; border: 1px solid #dbeafe; color: #0f172a;
+    font-size: 13.5px; line-height: 1.5; font-weight: 600; word-break: break-word;
+  }
+  .ao-ai-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 2px; }
+  .ao-ai-chip {
+    padding: 9px 15px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .ao-ai-tray {
+    display: none; padding: 8px 14px 6px; background: #f8fafc;
+    border-top: 1px solid #e2e8f0; gap: 6px; flex-wrap: wrap;
+  }
+  .ao-ai-tray.open { display: flex; }
+  .ao-ai-pill {
+    padding: 6px 11px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #ffffff; color: #334155; font-size: 11.8px; font-weight: 600; cursor: pointer;
+  }
+  .ao-ai-foot {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #ffffff; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08); flex-shrink: 0;
+  }
+  .ao-ai-plus {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: #f1f5f9; color: #334155; font-size: 20px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ao-ai-inp {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 14px; color: #0f172a; padding: 6px 4px;
+  }
+  .ao-ai-inp::placeholder { color: #94a3b8; }
+  .ao-ai-send {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: #cbd5e1; color: #ffffff; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ao-ai-send.active { background: #2563eb; }
+</style>
+<button type="button" id="ao-ai-fab" class="ao-ai-fab" aria-label="AI 오피스 도우미" title="AI 오피스 도우미">AI</button>
+<div id="ao-ai-panel" class="ao-ai-panel" aria-hidden="true">
+  <header class="ao-ai-head">
+    <div class="ao-ai-head-left">
+      <button type="button" class="ao-ai-back" aria-label="뒤로" onclick="window.AoAiChat.close()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="ao-ai-title">AI 오피스 도우미</span>
+    </div>
+    <button type="button" class="ao-ai-end" onclick="window.AoAiChat.end()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>상담 종료</span>
+    </button>
+  </header>
+  <div id="ao-ai-msgs" class="ao-ai-msgs"></div>
+  <div id="ao-ai-tray" class="ao-ai-tray">
+    <button type="button" class="ao-ai-pill" onclick="window.AoAiChat.ask('문서 요약·핵심 정리 방법')">문서 요약</button>
+    <button type="button" class="ao-ai-pill" onclick="window.AoAiChat.ask('PDF 변환·병합·전자서명 안내')">PDF·전자서명</button>
+    <button type="button" class="ao-ai-pill" onclick="window.AoAiChat.ask('용량정리·30일 안전 휴지통 안내')">용량정리·복원</button>
+    <button type="button" class="ao-ai-pill" onclick="window.AoAiChat.ask('AI 이용정책 확인하기')">AI 이용정책</button>
+  </div>
+  <div class="ao-ai-foot">
+    <button type="button" class="ao-ai-plus" aria-label="빠른 질문" onclick="window.AoAiChat.toggleTray()">+</button>
+    <input type="text" id="ao-ai-inp" class="ao-ai-inp" placeholder="문서·PDF·용량정리 질문을 입력해 주세요." oninput="window.AoAiChat.syncBtn()" onkeydown="if(event.key==='Enter') window.AoAiChat.ask()" />
+    <button type="button" id="ao-ai-send" class="ao-ai-send" aria-label="전송" onclick="window.AoAiChat.ask()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="ao-faq-panel" class="ao-faq-panel" aria-hidden="true">
+  <header class="ao-ai-head">
+    <div class="ao-ai-head-left">
+      <button type="button" class="ao-ai-back" aria-label="뒤로" onclick="window.AoAiChat.closeFaq()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="ao-ai-title">자주묻는 질문 (FAQ)</span>
+    </div>
+  </header>
+  <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8fafc;">
+    <div style="padding:13px;border-radius:12px;background:#ffffff;border:1px solid #e2e8f0;">
+      <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q1. 문서 내용이나 사진이 외부 서버로 전송되나요?</div>
+      <div style="font-size:12.3px;color:#334155;line-height:1.55;">아니요. AI office는 외부 유료 AI API를 전혀 사용하지 않으며, 문서 요약·필기·계약 점검·용량정리 모두 100% 기기 내부(온디바이스)에서만 안전하게 처리됩니다.</div>
+    </div>
+    <div style="padding:13px;border-radius:12px;background:#ffffff;border:1px solid #e2e8f0;">
+      <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q2. 어떤 문서 형식을 열고 변환할 수 있나요?</div>
+      <div style="font-size:12.3px;color:#334155;line-height:1.55;">PDF, 한글(HWP·HWPX), 워드, 엑셀, PPT 통합 열람과 펜·형광펜 필기, 전자서명, PDF 병합·변환을 한곳에서 바로 사용할 수 있습니다.</div>
+    </div>
+    <div style="padding:13px;border-radius:12px;background:#ffffff;border:1px solid #e2e8f0;">
+      <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q3. 용량정리에서 지운 사진은 복원할 수 있나요?</div>
+      <div style="font-size:12.3px;color:#334155;line-height:1.55;">네. 삭제한 파일은 30일간 [안전 휴지통]에 보관되며, 영구 삭제 전까지는 언제든 원클릭으로 복원할 수 있습니다.</div>
+    </div>
+    <div style="padding:13px;border-radius:12px;background:#ffffff;border:1px solid #e2e8f0;">
+      <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q4. 전면 광고나 기습 주간 결제가 있나요?</div>
+      <div style="font-size:12.3px;color:#334155;line-height:1.55;">없습니다. 전면 강제 광고 0건이며, 기본 열람·필기·용량정리·생활 도구 5종은 무료로 바로 이용하실 수 있습니다.</div>
+    </div>
+    <button type="button" onclick="window.AoAiChat.closeFaq(); window.AoAiChat.open()" style="margin-top:6px;width:100%;padding:12px;border-radius:10px;border:none;background:#2563eb;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">✨ AI 오피스 도우미 상담창 열기</button>
+  </div>
+</div>
+<script>
+(function(){
+  const SPARK = '<span class="ao-ai-avatar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg></span>';
+  const escH = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  function renderWelcome() {
+    const box = document.getElementById('ao-ai-msgs');
+    if (!box) return;
+    box.innerHTML = `
+      <div class="ao-ai-bot">
+        ${SPARK}
+        <div class="ao-ai-bot-txt">안녕하세요, 사용자님.
+AI 오피스 도우미가 연결되었습니다. 문서 요약·PDF 변환·전자서명·용량정리 등 궁금한 기능을 편하게 물어보세요.
+안전한 이용을 위해 비밀번호·카드번호 등 민감한 개인정보는 입력하지 말아 주세요. 본 AI는 외부 서버 전송 없이 기기 내부(온디바이스)에서만 동작합니다.</div>
+        <div class="ao-ai-chips">
+          <button type="button" class="ao-ai-chip" onclick="window.AoAiChat.ask('문서 요약·핵심 정리 방법')">문서 요약·핵심 정리 방법</button>
+          <button type="button" class="ao-ai-chip" onclick="window.AoAiChat.ask('PDF 변환·병합·전자서명 안내')">PDF 변환·병합·전자서명 안내</button>
+          <button type="button" class="ao-ai-chip" onclick="window.AoAiChat.ask('용량정리·30일 안전 휴지통 안내')">용량정리·30일 안전 휴지통 안내</button>
+          <button type="button" class="ao-ai-chip" onclick="window.AoAiChat.ask('AI 이용정책 확인하기')">AI 이용정책 확인하기</button>
+        </div>
+      </div>
+    `;
+    box.scrollTop = 0;
+  }
+  function open() {
+    const p = document.getElementById('ao-ai-panel');
+    if (!p) return;
+    p.classList.add('open'); p.setAttribute('aria-hidden', 'false');
+    const box = document.getElementById('ao-ai-msgs');
+    if (box && !box.innerHTML.trim()) renderWelcome();
+    syncBtn();
+    setTimeout(() => document.getElementById('ao-ai-inp')?.focus(), 80);
+  }
+  function close() {
+    const p = document.getElementById('ao-ai-panel');
+    if (!p) return;
+    p.classList.remove('open'); p.setAttribute('aria-hidden', 'true');
+    document.getElementById('ao-ai-tray')?.classList.remove('open');
+  }
+  function end() {
+    renderWelcome();
+    const inp = document.getElementById('ao-ai-inp');
+    if (inp) inp.value = '';
+    syncBtn(); close();
+  }
+  function openFaq() {
+    const p = document.getElementById('ao-faq-panel');
+    if (p) { p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); }
+  }
+  function closeFaq() {
+    const p = document.getElementById('ao-faq-panel');
+    if (p) { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }
+  }
+  function syncBtn() {
+    const inp = document.getElementById('ao-ai-inp');
+    const btn = document.getElementById('ao-ai-send');
+    if (btn) btn.classList.toggle('active', Boolean(inp && inp.value.trim()));
+  }
+  function toggleTray() {
+    document.getElementById('ao-ai-tray')?.classList.toggle('open');
+  }
+  function ask(preset) {
+    const inp = document.getElementById('ao-ai-inp');
+    const q = (typeof preset === 'string' && preset.trim()) ? preset.trim() : (inp ? inp.value.trim() : '');
+    if (!q) return;
+    const box = document.getElementById('ao-ai-msgs');
+    if (!box) return;
+    if (!box.innerHTML.trim()) renderWelcome();
+    document.getElementById('ao-ai-tray')?.classList.remove('open');
+    let reply = '';
+    if (q.includes('이용정책') || q.includes('개인정보') || q.includes('보안')) {
+      reply = '[AI 오피스 도우미 이용정책]\n• 외부 유료 AI API 호출이나 서버 전송 없이 100% 기기 내(온디바이스) 방식으로 작동합니다.\n• 민감한 계약서·문서도 외부 유출 걱정 없이 오프라인으로 안전하게 요약·점검하실 수 있습니다.';
+    } else if (q.includes('요약') || q.includes('정리')) {
+      reply = '[문서 요약·핵심 정리 안내]\n• [문서] 탭에서 문서를 연 뒤 상단 [핵심 요약]을 누르거나, 홈 화면 [기기 내 AI 스마트 브리핑]에서 요약·계약 점검·양식 생성·할 일 추출을 바로 실행할 수 있습니다.';
+    } else if (q.includes('PDF') || q.includes('pdf') || q.includes('변환') || q.includes('병합') || q.includes('서명')) {
+      reply = '[PDF 변환·병합·전자서명 안내]\n• [문서] 탭에서 파일 2개 이상 선택 후 [병합]을 누르면 하나의 PDF로 합쳐집니다.\n• 문서 열람 화면 하단 도구에서 [전자 서명], [PDF 변환], [비밀번호 잠금]을 원터치로 적용할 수 있습니다.';
+    } else if (q.includes('용량') || q.includes('휴지통') || q.includes('복원') || q.includes('압축')) {
+      reply = '[용량정리·30일 안전 휴지통 안내]\n• [정리] 탭에서 중복 사진·스크린샷·대용량 동영상을 한 번에 스캔해 정리할 수 있습니다.\n• 삭제된 파일은 30일간 안전 휴지통에 보관되어 언제든 복원 가능합니다.';
+    } else {
+      reply = `[온디바이스 오피스 상담]\n'${q}' 관련 작업은 하단 [문서 · 정리 · 도구] 탭과 [전체 메뉴 → FAQ]에서 바로 실행하실 수 있습니다. 원하시는 기능명(예: PDF 변환, 문서 요약, 전자서명, 용량정리)을 입력해 주시면 단계별로 안내해 드릴게요!`;
+    }
+    box.innerHTML += `
+      <div class="ao-ai-user-row"><div class="ao-ai-user-bub">${escH(q)}</div></div>
+      <div class="ao-ai-bot">${SPARK}<div class="ao-ai-bot-txt">${escH(reply)}</div></div>
+    `;
+    box.scrollTop = box.scrollHeight;
+    if (inp && typeof preset !== 'string') inp.value = '';
+    syncBtn();
+  }
+  const fab = document.getElementById('ao-ai-fab');
+  if (fab) {
+    let dragging = false, moved = false, sx = 0, sy = 0, ol = 0, ot = 0;
+    const down = e => {
+      const pt = e.touches ? e.touches[0] : e;
+      dragging = true; moved = false; sx = pt.clientX; sy = pt.clientY;
+      const r = fab.getBoundingClientRect(); ol = r.left; ot = r.top;
+    };
+    const move = e => {
+      if (!dragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const dx = pt.clientX - sx, dy = pt.clientY - sy;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if (!moved) return;
+      if (e.cancelable) e.preventDefault();
+      fab.style.left = Math.min(Math.max(8, ol + dx), window.innerWidth - fab.offsetWidth - 8) + 'px';
+      fab.style.top = Math.min(Math.max(8, ot + dy), window.innerHeight - fab.offsetHeight - 8) + 'px';
+      fab.style.right = 'auto'; fab.style.bottom = 'auto';
+    };
+    const up = () => { if (!dragging) return; dragging = false; if (!moved) open(); };
+    fab.addEventListener('touchstart', down, { passive: true });
+    window.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('touchend', up);
+    fab.addEventListener('mousedown', down);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  }
+  window.AoAiChat = { open, close, end, openFaq, closeFaq, ask, syncBtn, toggleTray };
+})();
+</script>
 </body>
 </html>
