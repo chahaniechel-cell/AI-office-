@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI office 통합 문서 PDF + HWP</title>  <meta property="og:title" content="AI office 통합 문서 PDF + HWP" />
-  <meta property="og:description" content="무광고로 쓰는 통합 문서 · 필기 · 용량정리 도구" />
+  <title>AI office — 통합 문서 · 용량정리 · 생활 도구</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -140,7 +139,7 @@
     .bottom-nav-bar {
       flex: 1;
       height: 52px;
-      background: rgba(12, 12, 14, 0.94);
+      background: #000000;
       backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 9999px;
@@ -354,7 +353,7 @@
     }
 
     /* Paper Modes */
-    .doc-paper-dark { background: #1a1a1e; color: #e8eaf2; border: 1px solid rgba(255,255,255,0.06); }
+    .doc-paper-dark { background: #000000; color: #9a9aa4; border: 1px solid #1e1e26; }
     .doc-paper-light { background: #f8f9fc; color: #1a1a1e; border: 1px solid #dfe3ec; }
 
     /* Toast */
@@ -679,7 +678,454 @@
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
     }
-</style>
+
+    /* === AI office v13 Filing Folder, Boxed 1-Row Shortcuts, Bookmark & Edge-to-Edge Bottom Bar === */
+    body {
+      background: #000000 !important;
+    }
+    main {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      padding-top: 10px !important;
+      padding-bottom: 68px !important;
+    }
+    .v13-card {
+      background: #121216 !important;
+      border: 1px solid #2c2c34 !important;
+      border-radius: 18px !important;
+    }
+    .v13-shortcut-card {
+      background: #1c1c22;
+      border: 1px solid #303038;
+      border-radius: 13px;
+      padding: 10px 4px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .v13-shortcut-card:hover {
+      background: #24242c;
+    }
+    .v13-shortcut-card:active {
+      transform: scale(0.96);
+    }
+    .v13-shortcut-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #000000;
+      border: 1px solid #2e2e36;
+      color: #eeeef4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v13-filing-wrap {
+      position: relative;
+      margin-top: 26px !important;
+    }
+    .v13-filing-tabs-shell {
+      position: relative;
+      width: 100%;
+      height: 55px;
+      user-select: none;
+    }
+    .v13-filing-tabs-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .v13-filing-tab-hits {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      height: 43px;
+      width: 100%;
+    }
+    .v13-tab-btn {
+      background: transparent;
+      border: none;
+      color: #f4f4f8;
+      font-size: 11px;
+      font-weight: 500;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 0;
+      transition: opacity 0.15s ease;
+    }
+    .v13-tab-btn.is-active {
+      font-size: 11px;
+      font-weight: 600;
+      height: 42px;
+      color: #f4f4f8;
+    }
+    .v13-tab-btn:hover {
+      opacity: 0.88;
+    }
+    .v13-filing-body {
+      background: #2e2d32;
+      border-left: 1.2px solid #3c3c44;
+      border-right: 1.2px solid #3c3c44;
+      border-bottom: 1.2px solid #3c3c44;
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      padding: 0 12px 12px;
+      margin-top: -1px;
+    }
+    .v13-util-bar {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 42px;
+      align-items: center;
+      height: 32px;
+      margin-bottom: 6px;
+    }
+    .v13-util-btn {
+      background: transparent;
+      border: none;
+      color: #f4f4f8;
+      font-size: 11px;
+      font-weight: 500;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .v13-util-btn.is-bold {
+      font-weight: 500;
+    }
+    .v13-util-btn:hover {
+      opacity: 0.82;
+    }
+    .v13-util-div {
+      width: 1px;
+      height: 13px;
+      background: #585862;
+    }
+    .v13-inner-list-panel {
+      background: #000000;
+      border: 1px solid #1e1e26;
+      border-radius: 14px;
+      padding: 3px 10px 5px;
+    }
+    .v13-doc-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #18181e;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .v13-doc-row:last-child {
+      border-bottom: none;
+    }
+    .v13-doc-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .v13-doc-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #000000;
+      border: 1px solid #26262e;
+      color: #9a9aa4;
+      font-size: 8.2px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .v13-doc-badge.is-char {
+      font-size: 10.8px;
+    }
+    .v13-doc-name {
+      font-size: 10.3px;
+      font-weight: 500;
+      color: #a2a2ac;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .v13-doc-date {
+      font-size: 8.6px;
+      color: #62626c;
+      margin-top: 1.5px;
+      line-height: 1.15;
+    }
+    .v13-doc-more {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6a6a76;
+      flex-shrink: 0;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .v13-doc-more:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #d4d4de;
+    }
+    .v13-bookmark-card {
+      background: #121216;
+      border: 1px solid #1c1c22;
+      border-radius: 16px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+    }
+    .v13-bookmark-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      transition: background-color 0.14s ease;
+    }
+    .v13-bookmark-btn:hover {
+      background: #1c1c22;
+    }
+    .v13-bookmark-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #000000;
+      border: 1px solid #18181e;
+      color: #eeeef4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    /* Edge-to-edge dark bottom navigation bar (v13) */
+    .bottom-dock-wrap {
+      padding: 0 !important;
+      gap: 0 !important;
+      background: #000000 !important;
+      border-top: 1px solid #2e2e36 !important;
+      pointer-events: auto !important;
+    }
+    .bottom-nav-row {
+      max-width: 100% !important;
+      width: 100% !important;
+      gap: 6px !important;
+      padding: 5px 10px calc(5px + env(safe-area-inset-bottom)) !important;
+      align-items: center !important;
+    }
+    .bottom-nav-bar {
+      height: 48px !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .bottom-nav-bar .nav-item {
+      color: #9a9aa4 !important;
+    }
+    .bottom-nav-bar .nav-item.active,
+    .bottom-nav-bar button.active,
+    .bottom-nav-bar .nav-active {
+      color: #f4f4f8 !important;
+    }
+    .bottom-right-circle-btn {
+      display: flex !important;
+      width: 46px !important;
+      height: 46px !important;
+      flex-shrink: 0 !important;
+      background: #000000 !important;
+      border: 1.5px solid #ffffff !important;
+    }
+
+  
+    /* === Full-Screen Slide-Up Universal Converter Sheet === */
+    #sheet-convert {
+      align-items: stretch !important;
+      padding: 0 !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    #sheet-convert .sheet-panel {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: #000000 !important;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow-y: auto !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .conv-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .conv-pair-tile {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: opacity 0.14s ease, transform 0.1s ease;
+    }
+    .conv-pair-tile:hover {
+      opacity: 0.85;
+    }
+    .conv-pair-tile:active {
+      transform: scale(0.94);
+    }
+    .conv-pair-tile.is-selected .conv-pair-icon {
+      border-color: #ffffff;
+      background: #141418;
+    }
+    .conv-pair-tile.is-selected .conv-pair-label {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .conv-pair-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #000000;
+      border: 1px solid #2c2c34;
+      color: #f4f4f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .conv-pair-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #8e8e98;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+      .conv-ticker-wrap {
+      position: relative;
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      background: #111115;
+      border: 1px solid #2a2a32;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .conv-ticker-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: convTickerLeft 18.3s linear infinite;
+      padding-left: 100%;
+      padding-right: 36px;
+    }
+    .conv-ticker-text {
+      color: rgba(251, 146, 60, 0.8);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+    }
+    .conv-dropdown-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      background: #111115;
+      border: 1px solid #2e2e36;
+      border-radius: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 4px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+    }
+    .conv-dropdown-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #d4d4de;
+      background: transparent;
+      border: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .conv-dropdown-item:hover {
+      background: #1d1d25;
+    }
+    .conv-dropdown-item.is-active {
+      background: #000000;
+      color: rgba(251, 146, 60, 0.9);
+      font-weight: 600;
+    }
+    @keyframes convTickerLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .conv-ticker-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(251, 146, 60, 0.72);
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, #111115 45%);
+      padding-left: 14px;
+    }
+    .conv-ticker-select-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+  </style>
 </head>
 <body class="antialiased">
 
@@ -695,10 +1141,10 @@
   <div id="toast-container" aria-live="polite"></div>
 
   <!-- Minimal Sleek Top Bar (Home + KB Sub-Page Mode) -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-black/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-[#18181e] bg-black">
     <!-- Home Header -->
-    <div id="header-home" class="max-w-5xl mx-auto pl-1.5 pr-4 h-12 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2 -ml-0.5">
+    <div id="header-home" class="max-w-5xl mx-auto px-4 pt-2.5 pb-1 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
         <button id="brand-home-btn" class="focus:outline-none flex items-center" style="padding:0;background:transparent;border:none;"><img src="data:image/webp;base64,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" alt="AI office" style="height:28px;width:auto;display:block;mix-blend-mode:lighten;pointer-events:none;" draggable="false" /></button>
         <span class="pill-pink text-[10px] font-medium px-2 py-0.5 rounded-full">무광고</span>
       </div>
@@ -713,20 +1159,20 @@
     </div>
 
     <!-- Sub-page Header (Matches KB screenshot: < Title   [AI Chat] [Home] [Menu]) -->
-    <div id="header-sub" class="hidden max-w-5xl mx-auto px-3 h-12 flex items-center justify-between gap-3">
-      <button id="sub-back-btn" class="flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#ffd6e1] transition focus:outline-none py-1 pr-2">
-        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+    <div id="header-sub" class="hidden max-w-5xl mx-auto px-4 pt-2.5 pb-1 h-14 flex items-center justify-between gap-3">
+      <button id="sub-back-btn" class="flex items-center gap-1 text-[13px] font-semibold text-white hover:text-[#ffd6e1] transition focus:outline-none py-1 pr-2">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
         <span id="sub-header-title">통합 문서 · 필기</span>
       </button>
-      <div class="flex items-center gap-1">
-        <button id="sub-ai-btn" class="p-2 rounded-lg text-[#c9cddb] hover:text-white hover:bg-white/5 transition" title="AI 채팅">
-          <i data-lucide="bot-message-square" class="w-4.5 h-4.5"></i>
+      <div class="flex items-center gap-1.5">
+        <button id="sub-ai-btn" class="p-1.5 rounded-lg text-[#b2b2b8] hover:text-white hover:bg-white/5 transition" title="AI 채팅">
+          <i data-lucide="bot-message-square" class="w-4 h-4" style="width:15px;height:15px;"></i>
         </button>
-        <button id="sub-home-btn" class="p-2 rounded-lg text-[#c9cddb] hover:text-white hover:bg-white/5 transition" title="홈으로">
-          <i data-lucide="home" class="w-4.5 h-4.5"></i>
+        <button id="sub-home-btn" class="p-1.5 rounded-lg text-[#b2b2b8] hover:text-white hover:bg-white/5 transition" title="홈으로">
+          <i data-lucide="home" class="w-4 h-4" style="width:15px;height:15px;"></i>
         </button>
-        <button id="sub-menu-btn" class="p-2 rounded-lg text-[#c9cddb] hover:text-white hover:bg-white/5 transition" title="전체 메뉴">
-          <i data-lucide="menu" class="w-4.5 h-4.5"></i>
+        <button id="sub-menu-btn" class="p-1.5 rounded-lg text-[#b2b2b8] hover:text-white hover:bg-white/5 transition" title="전체 메뉴">
+          <i data-lucide="menu" class="w-4 h-4" style="width:15px;height:15px;"></i>
         </button>
       </div>
     </div>
@@ -736,85 +1182,86 @@
   <main class="max-w-5xl mx-auto px-4 pt-4 pb-24">
 
     <!-- ==================== VIEW: HOME ==================== -->
-    <section id="view-home" class="space-y-4">
-      <!-- 1. 새 문서 만들기 (블랙 & 화이트 모노크롬) -->
-      <div class="surface-card p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-[14px] font-bold text-white">새 문서 만들기</h2>
-          <button type="button" id="home-open-file-btn" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white border border-white/[0.12] flex items-center gap-1 transition">
-            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i><span>파일 열기</span>
-          </button>
-        </div>
-        <div class="grid grid-cols-5 gap-2 text-center">
-          <button type="button" data-new-doc="PDF" class="group flex flex-col items-center gap-1.5 py-1.5 rounded-xl hover:bg-white/[0.05] transition">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-[10.5px] bg-black text-white border border-white/25 group-active:scale-95 transition">PDF</span>
-            <span class="text-[11px] font-medium text-[#e4e4e7]">PDF</span>
-          </button>
-          <button type="button" data-new-doc="HWP" class="group flex flex-col items-center gap-1.5 py-1.5 rounded-xl hover:bg-white/[0.05] transition">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-[14px] bg-black text-white border border-white/25 group-active:scale-95 transition">ㅎ</span>
-            <span class="text-[11px] font-medium text-[#e4e4e7]">HWP</span>
-          </button>
-          <button type="button" data-new-doc="DOCX" class="group flex flex-col items-center gap-1.5 py-1.5 rounded-xl hover:bg-white/[0.05] transition">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center bg-black text-white border border-white/25 group-active:scale-95 transition"><i data-lucide="align-left" class="w-5 h-5"></i></span>
-            <span class="text-[11px] font-medium text-[#e4e4e7]">DOC</span>
-          </button>
-          <button type="button" data-new-doc="XLSX" class="group flex flex-col items-center gap-1.5 py-1.5 rounded-xl hover:bg-white/[0.05] transition">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center bg-black text-white border border-white/25 group-active:scale-95 transition"><i data-lucide="table-2" class="w-5 h-5"></i></span>
-            <span class="text-[11px] font-medium text-[#e4e4e7]">XLS</span>
-          </button>
-          <button type="button" data-new-doc="PPTX" class="group flex flex-col items-center gap-1.5 py-1.5 rounded-xl hover:bg-white/[0.05] transition">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center bg-black text-white border border-white/25 group-active:scale-95 transition"><i data-lucide="presentation" class="w-5 h-5"></i></span>
-            <span class="text-[11px] font-medium text-[#e4e4e7]">PPT</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. 내 바로가기 (확대된 4x2 블랙 & 화이트 그리드 · 최대 8개) -->
-      <div class="surface-card p-4 space-y-3">
-        <div class="flex items-center justify-between">
+    <section id="view-home" class="space-y-3.5">
+      <!-- 1. 내 바로가기 (박스형 1줄 · 4개 카드 · 기존 편집 기능 유지) -->
+      <div class="v13-card p-3.5" style="background:#000000 !important;">
+        <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <h2 class="text-[14.5px] font-bold text-white">내 바로가기</h2>
-            <span id="home-shortcut-count" class="text-[10.5px] px-2 py-0.5 rounded-full bg-white/[0.08] text-[#d4d4d8]"></span>
+            <h2 class="text-[14.5px] font-bold text-[#f4f4f8] tracking-tight">내 바로가기</h2>
+            <span id="home-shortcut-count" class="text-[10.5px] px-2 py-0.5 rounded-full bg-[#22222a] text-[#9a9aa4]">4개</span>
           </div>
-          <button type="button" id="open-shortcuts-editor-btn" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white border border-white/[0.12] transition">편집</button>
+          <button type="button" id="open-shortcuts-editor-btn" class="text-[11px] font-medium px-2.5 py-1 rounded-[9px] bg-[#1a1a20] hover:bg-[#24242c] text-[#e0e0e8] border border-[#3e3e48] transition">편집</button>
         </div>
-        <div id="home-shortcuts-row" class="grid grid-cols-4 gap-2.5"></div>
+        <div id="home-shortcuts-row" class="grid grid-cols-4 gap-2"></div>
       </div>
 
-      <!-- 3. 최근 문서 (2열 x 4줄 = 8칸 큰 미리보기 썸네일 그리드) -->
-      <div class="surface-card p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <h2 class="text-[14px] font-bold text-white">최근 문서</h2>
-            <span id="home-doc-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.08] text-[#d4d4d8]">5개</span>
-          </div>
-          <div class="flex items-center gap-1">
-            <button type="button" data-home-recent-tab="ALL" class="home-recent-tab tab-pill active px-2 py-0.5 rounded-md text-[10px]">전체</button>
-            <button type="button" data-home-recent-tab="PDF" class="home-recent-tab tab-pill px-2 py-0.5 rounded-md text-[10px]">PDF</button>
-            <button type="button" data-home-recent-tab="HWPX" class="home-recent-tab tab-pill px-2 py-0.5 rounded-md text-[10px]">한글</button>
-            <button type="button" data-home-recent-tab="OFFICE" class="home-recent-tab tab-pill px-2 py-0.5 rounded-md text-[10px]">오피스</button>
+      <!-- 2. 최근 문서 파일철 (최근 문서 · 변환 · 스캔 · 전자서명 + 우측 빈 장식 탭 1칸) -->
+      <div class="v13-filing-wrap">
+        <div class="v13-filing-tabs-shell">
+          <svg class="v13-filing-tabs-svg" viewBox="0 0 614 80" preserveAspectRatio="none" aria-hidden="true">
+            <!-- 우측 형식적 빈 탭 1칸 (클릭 불가) -->
+            <path d="M502,63 L515,18 Q518,10 526,10 L562,10 Q570,10 573,18 L586,63 Z" fill="#131317" stroke="#2a2a32" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+            <!-- 탭 4: 전자서명 -->
+            <path d="M386,63 L399,17 Q402,9 410,9 L502,9 Q510,9 513,17 L526,63 Z" fill="#16161b" stroke="#303038" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+            <!-- 탭 3: 스캔 -->
+            <path d="M270,63 L283,17 Q286,9 294,9 L386,9 Q394,9 397,17 L410,63 Z" fill="#19191f" stroke="#34343c" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+            <!-- 탭 2: 변환 -->
+            <path d="M154,63 L167,17 Q170,9 178,9 L270,9 Q278,9 281,17 L294,63 Z" fill="#1c1c22" stroke="#383840" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+            <!-- 활성 탭 1 (최근 문서) + 우측 상단 둥근 어깨 채움 (계단·깨짐 없음) -->
+            <path d="M0.6,80 L0.6,18 Q0.6,1 18,1 L134,1 Q148,1 153,15 L163,49 Q168,61 182,61 L594,61 Q613.4,61 613.4,80 Z" fill="#2e2d32"/>
+            <!-- 외곽선만 매끄럽게 연결 (하단 바디 좌우 테두리와 직선 이음) -->
+            <path d="M0.6,80 L0.6,18 Q0.6,1 18,1 L134,1 Q148,1 153,15 L163,49 Q168,61 182,61 L594,61 Q613.4,61 613.4,80" fill="none" stroke="#3c3c44" stroke-width="1.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="v13-filing-tab-hits" role="tablist" aria-label="문서 파일철 탭">
+            <button type="button" data-filing-tab="recent" class="v13-tab-btn is-active" style="width: 26%;" role="tab" aria-selected="true">최근 문서</button>
+            <button type="button" data-filing-tab="convert" class="v13-tab-btn" style="width: 19%;" role="tab" aria-selected="false">변환</button>
+            <button type="button" data-filing-tab="scan" class="v13-tab-btn" style="width: 19%;" role="tab" aria-selected="false">스캔</button>
+            <button type="button" data-filing-tab="sign" class="v13-tab-btn" style="width: 19.5%;" role="tab" aria-selected="false">전자서명</button>
+            <div style="width: 16.5%; pointer-events: none;" aria-hidden="true"></div>
           </div>
         </div>
 
-        <div id="home-recent-docs-grid" class="grid grid-cols-2 gap-2.5"></div>
+        <div class="v13-filing-body">
+          <!-- 유틸리티 바 (테두리 없음 · 흰 글자) -->
+          <div class="v13-util-bar">
+            <button type="button" id="home-sort-date-btn" class="v13-util-btn is-bold" aria-label="날짜순 정렬">
+              <span>날짜</span>
+              <i id="home-sort-date-icon" data-lucide="arrow-down" class="w-3 h-3"></i>
+            </button>
+            <div class="v13-util-div"></div>
+            <button type="button" id="home-select-all-btn" class="v13-util-btn" aria-label="모두 선택">
+              <span id="home-select-all-label">모두 선택</span>
+            </button>
+            <div class="v13-util-div"></div>
+            <button type="button" id="home-view-mode-btn" class="v13-util-btn" aria-label="보기 방식 전환">
+              <i id="home-view-mode-icon" data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
 
-        <button type="button" data-home-filter="ALL" class="w-full pt-2.5 border-t border-white/[0.08] text-center text-[11.5px] font-medium text-[#d4d4d8] hover:text-white flex items-center justify-center gap-1 transition">
-          <span>더 보기</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-        </button>
+          <!-- 선택 모드 액션바 -->
+          <div id="home-batch-bar" class="hidden mb-2 px-3 py-1.5 rounded-lg bg-[#16161c] border border-[#2c2c34] flex items-center justify-between text-[11px] text-[#d4d4de]">
+            <span id="home-batch-count">0개 선택됨</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="home-batch-merge-btn" class="px-2 py-0.5 rounded bg-[#262630] text-white">병합</button>
+              <button type="button" id="home-batch-cancel-btn" class="px-2 py-0.5 rounded text-[#9a9aa4]">취소</button>
+            </div>
+          </div>
+
+          <!-- 검은색 내부 문서 목록 패널 -->
+          <div class="v13-inner-list-panel">
+            <div id="home-recent-docs-grid"></div>
+          </div>
+          <span id="home-doc-badge" class="hidden"></span>
+        </div>
       </div>
 
-      <!-- 4. 하단 심플 2버튼 빠른 실행 (모노크롬 · 병합 제외 · 작은 아이콘) -->
-      <div class="surface-card px-2 py-2 grid grid-cols-2 divide-x divide-white/[0.08] text-center">
-        <button type="button" id="row-open-bookmark" class="flex flex-col items-center gap-0.5 py-1 hover:bg-white/[0.04] rounded-lg transition">
-          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-white"></i>
-          <span class="text-[10px] font-medium text-white">책갈피</span>
-          <span id="row-bm-desc" class="text-[9px] text-[#a1a1aa]">2개</span>
-        </button>
-        <button type="button" id="home-open-ai-sheet" class="flex flex-col items-center gap-0.5 py-1 hover:bg-white/[0.04] rounded-lg transition">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
-          <span class="text-[10px] font-medium text-white">AI 요약</span>
-          <span id="home-ai-summary-line" class="text-[9px] text-[#a1a1aa] max-w-[120px] truncate">기기 내 분석</span>
-        </button>
+      <!-- 기존 버튼/메뉴 연동 호환용 숨김 영역 (화면에는 표시되지 않음) -->
+      <div class="hidden" aria-hidden="true">
+        <button type="button" id="row-open-bookmark"></button>
+        <span id="row-bm-desc"></span>
+        <button type="button" id="home-open-ai-sheet"></button>
+        <span id="home-ai-summary-line"></span>
+        <button type="button" id="home-open-file-btn"></button>
       </div>
     </section>
 
@@ -1471,79 +1918,128 @@
     </div>
   </div>
 
-  <!-- Bottom Sheet Modal: 원클릭 파일 변환 (PDF · 한글 · 오피스) -->
+  <!-- Full-Screen Slide-Up Modal: 모든 파일·이미지 무변형 변환 -->
   <div id="sheet-convert" class="sheet-backdrop">
-    <div class="sheet-panel space-y-3.5 max-h-[85vh] overflow-y-auto">
-      <div class="sheet-handle"></div>
-      <div class="flex items-center justify-between">
+    <div class="sheet-panel space-y-4">
+      <div class="flex items-center justify-between pt-1 pb-2 border-b border-[#1c1c22] shrink-0">
         <div>
-          <h3 class="text-[14px] font-bold text-white">빠른 파일 변환</h3>
-          <p class="text-[10.5px] text-[#9e9ea4]">PDF · HWP · DOCX · XLSX · PPTX · TXT 기기 내 즉시 변환</p>
+          <h3 class="text-[15.5px] font-bold text-[#f4f4f8] tracking-tight">파일 변환</h3>
+          <p class="text-[10.5px] text-[#8a8a96] mt-0.5">모든 문서·이미지 원본 그대로 기기 내 변환</p>
         </div>
-        <button data-close-sheet="sheet-convert" class="p-1.5 rounded-full bg-white/[0.06] text-[#b2b2b8]"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-close-sheet="sheet-convert" class="p-2 rounded-full bg-[#16161c] border border-[#2c2c34] text-[#c8c8d4]" aria-label="닫기"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <!-- Step 1: 변환할 문서 선택 또는 내 기기 파일 불러오기 -->
-      <div class="space-y-1.5">
+      <!-- Step 1: 원본 파일/이미지 불러오기 또는 선택 -->
+      <div class="space-y-2 shrink-0">
         <div class="flex items-center justify-between">
-          <label class="text-[11px] font-semibold text-[#d5d8e4]">1. 변환할 파일 선택</label>
-          <label class="text-[10.5px] font-semibold cursor-pointer px-2 py-0.5 rounded-md bg-white/[0.07] hover:bg-white/[0.12] text-white">
-            + 내 파일 불러오기
-            <input id="convert-local-file" type="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv" class="hidden" />
+          <label class="text-[11.5px] font-semibold text-[#e4e4ec]">원본 파일 · 이미지 선택</label>
+          <label class="text-[11px] font-medium cursor-pointer px-2.5 py-1 rounded-lg bg-[#16161c] hover:bg-[#202028] border border-[#32323c] text-[#f4f4f8] flex items-center gap-1">
+            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i><span>파일·이미지 불러오기</span>
+            <input id="convert-local-file" type="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*" class="hidden" />
           </label>
         </div>
-        <select id="convert-source-select" class="w-full px-3 py-2.5 rounded-xl bg-[#1a1a1e] border border-white/[0.09] text-[12px] text-white focus:outline-none"></select>
-      </div>
-
-      <!-- Step 2: 변환 대상 포맷 1탭 선택 -->
-      <div class="space-y-1.5">
-        <label class="text-[11px] font-semibold text-[#d5d8e4] block">2. 변환할 형식 선택</label>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-conv-target="PDF" class="conv-target-btn tab-pill active py-2.5 rounded-xl text-[11.5px] font-bold flex flex-col items-center gap-0.5">
-            <span>PDF</span><span class="text-[9.5px] opacity-75 font-normal">.pdf</span>
+        <div class="relative">
+          <button type="button" id="convert-source-trigger" class="conv-ticker-wrap cursor-pointer text-left" aria-haspopup="listbox" aria-expanded="false">
+            <div class="conv-ticker-track" aria-hidden="true">
+              <span id="convert-source-ticker" class="conv-ticker-text">원본 파일을 선택하세요</span>
+            </div>
+            <span class="conv-ticker-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
           </button>
-          <button type="button" data-conv-target="HWPX" class="conv-target-btn tab-pill py-2.5 rounded-xl text-[11.5px] font-bold flex flex-col items-center gap-0.5">
-            <span>한글</span><span class="text-[9.5px] opacity-75 font-normal">.hwpx</span>
-          </button>
-          <button type="button" data-conv-target="DOCX" class="conv-target-btn tab-pill py-2.5 rounded-xl text-[11.5px] font-bold flex flex-col items-center gap-0.5">
-            <span>워드</span><span class="text-[9.5px] opacity-75 font-normal">.docx</span>
-          </button>
-          <button type="button" data-conv-target="XLSX" class="conv-target-btn tab-pill py-2.5 rounded-xl text-[11.5px] font-bold flex flex-col items-center gap-0.5">
-            <span>엑셀</span><span class="text-[9.5px] opacity-75 font-normal">.xlsx</span>
-          </button>
-          <button type="button" data-conv-target="PPTX" class="conv-target-btn tab-pill py-2.5 rounded-xl text-[11.5px] font-bold flex flex-col items-center gap-0.5">
-            <span>파워포인트</span><span class="text-[9.5px] opacity-75 font-normal">.pptx</span>
-          </button>
-          <button type="button" data-conv-target="TXT" class="conv-target-btn tab-pill py-2.5 rounded-xl text-[11.5px] font-bold flex flex-col items-center gap-0.5">
-            <span>텍스트</span><span class="text-[9.5px] opacity-75 font-normal">.txt</span>
-          </button>
+          <div id="convert-source-dropdown" class="conv-dropdown-panel hidden" role="listbox" aria-label="원본 파일 목록"></div>
+          <select id="convert-source-select" class="hidden" aria-hidden="true"></select>
+        </div>
+        <div id="convert-source-meta" class="hidden px-3 py-2 rounded-xl bg-[#0e0e12] border border-[#22222a] text-[10.5px] text-[#a2a2ac] flex items-center justify-between">
+          <span id="convert-source-meta-txt" class="truncate"></span>
+          <span class="text-[#787886] shrink-0 ml-2">원본 유지</span>
         </div>
       </div>
 
-      <!-- 변환 미리보기 상태 -->
-      <div id="convert-summary-bar" class="rounded-xl bg-[#1a1a1e] border border-white/[0.07] px-3 py-2.5 flex items-center justify-between text-[11px]">
-        <span id="convert-flow-label" class="text-[#e6e8f0] font-medium truncate">원본 → PDF</span>
-        <span class="text-[10px] text-[#9e9ea4] shrink-0">로컬 0원 · 즉시 처리</span>
+      <!-- PDF로 변환 -->
+      <div class="space-y-2 shrink-0">
+        <h4 class="text-[12px] font-bold text-[#f4f4f8]">PDF로 변환</h4>
+        <div class="conv-pair-grid">
+          <button type="button" data-conv-pair="DOCX:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="conv-pair-label">Word를 PDF로</span></button>
+          <button type="button" data-conv-pair="XLSX:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="table-2" class="w-4 h-4"></i></span><span class="conv-pair-label">Excel을 PDF로</span></button>
+          <button type="button" data-conv-pair="PPTX:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="presentation" class="w-4 h-4"></i></span><span class="conv-pair-label">PPT를 PDF로</span></button>
+          <button type="button" data-conv-pair="HWPX:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-type" class="w-4 h-4"></i></span><span class="conv-pair-label">HWP를 PDF로</span></button>
+          <button type="button" data-conv-pair="IMG:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">이미지를 PDF로</span></button>
+          <button type="button" data-conv-pair="TXT:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="align-left" class="w-4 h-4"></i></span><span class="conv-pair-label">TXT를 PDF로</span></button>
+        </div>
+      </div>
+
+      <!-- PDF에서 변환 -->
+      <div class="space-y-2 shrink-0">
+        <h4 class="text-[12px] font-bold text-[#f4f4f8]">PDF에서 변환</h4>
+        <div class="conv-pair-grid">
+          <button type="button" data-conv-pair="PDF:DOCX" data-conv-target="DOCX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 Word로</span></button>
+          <button type="button" data-conv-pair="PDF:XLSX" data-conv-target="XLSX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="table-2" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 Excel로</span></button>
+          <button type="button" data-conv-pair="PDF:PPTX" data-conv-target="PPTX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="presentation" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 PPT로</span></button>
+          <button type="button" data-conv-pair="PDF:HWPX" data-conv-target="HWPX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-type" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 HWP로</span></button>
+          <button type="button" data-conv-pair="PDF:PNG" data-conv-target="PNG" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 이미지로</span></button>
+          <button type="button" data-conv-pair="PDF:TXT" data-conv-target="TXT" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="align-left" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 TXT로</span></button>
+        </div>
+      </div>
+
+      <!-- 이미지 · 문서 상호 변환 -->
+      <div class="space-y-2 shrink-0">
+        <h4 class="text-[12px] font-bold text-[#f4f4f8]">이미지 · 문서 변환</h4>
+        <div class="conv-pair-grid">
+          <button type="button" data-conv-pair="PNG:JPG" data-conv-target="JPG" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">PNG를 JPG로</span></button>
+          <button type="button" data-conv-pair="JPG:PNG" data-conv-target="PNG" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">JPG를 PNG로</span></button>
+          <button type="button" data-conv-pair="IMG:WEBP" data-conv-target="WEBP" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">이미지를 WEBP로</span></button>
+          <button type="button" data-conv-pair="WEBP:PNG" data-conv-target="PNG" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">WEBP를 PNG로</span></button>
+          <button type="button" data-conv-pair="XLSX:CSV" data-conv-target="CSV" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="table-2" class="w-4 h-4"></i></span><span class="conv-pair-label">Excel을 CSV로</span></button>
+          <button type="button" data-conv-pair="CSV:XLSX" data-conv-target="XLSX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="table-2" class="w-4 h-4"></i></span><span class="conv-pair-label">CSV를 Excel로</span></button>
+          <button type="button" data-conv-pair="DOCX:HWPX" data-conv-target="HWPX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-type" class="w-4 h-4"></i></span><span class="conv-pair-label">Word를 HWP로</span></button>
+          <button type="button" data-conv-pair="HWPX:DOCX" data-conv-target="DOCX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="conv-pair-label">HWP를 Word로</span></button>
+          <button type="button" data-conv-pair="IMG:DOCX" data-conv-target="DOCX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="conv-pair-label">이미지를 Word로</span></button>
+        </div>
+      </div>
+
+      <!-- 직접 확장자 선택 -->
+      <div class="space-y-1.5 shrink-0">
+        <label class="text-[11px] font-semibold text-[#b8b8c4] block">전체 확장자 직접 선택</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-conv-target="PDF" class="conv-target-btn tab-pill active px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.pdf</button>
+          <button type="button" data-conv-target="HWPX" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.hwpx</button>
+          <button type="button" data-conv-target="DOCX" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.docx</button>
+          <button type="button" data-conv-target="XLSX" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.xlsx</button>
+          <button type="button" data-conv-target="PPTX" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.pptx</button>
+          <button type="button" data-conv-target="CSV" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.csv</button>
+          <button type="button" data-conv-target="TXT" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.txt</button>
+          <button type="button" data-conv-target="PNG" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.png</button>
+          <button type="button" data-conv-target="JPG" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.jpg</button>
+          <button type="button" data-conv-target="WEBP" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.webp</button>
+          <button type="button" data-conv-target="BMP" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.bmp</button>
+        </div>
+      </div>
+
+      <!-- 변환 상태 및 원본 유지 안내 -->
+      <div id="convert-summary-bar" class="rounded-xl bg-[#111115] border border-[#24242c] px-3 py-2.5 space-y-1 shrink-0">
+        <div class="flex items-center justify-between text-[11.5px]">
+          <span id="convert-flow-label" class="text-[#f4f4f8] font-semibold truncate">원본을 PDF로</span>
+          <span class="text-[10px] text-[#9a9aa4] shrink-0">로컬 0원 · 무변형 처리</span>
+        </div>
+        <p class="text-[9.5px] text-[#6e6e7a] leading-snug">이미지는 원본 픽셀·해상도 100% 그대로 변환됩니다. 복잡한 HWP·오피스 바이너리 서식(폰트·레이아웃·페이지)의 완전 무손실 변환은 추후 앱 네이티브 엔진과 연동됩니다.</p>
       </div>
 
       <!-- 변환 완료 결과 영역 -->
-      <div id="convert-result-box" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-400/30 p-3 space-y-2">
+      <div id="convert-result-box" class="hidden rounded-xl bg-[#0e1914] border border-emerald-500/35 p-3 space-y-2 shrink-0">
         <div class="flex items-center justify-between gap-2">
           <span id="convert-result-name" class="text-[12px] font-bold text-white truncate">변환 완료</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold shrink-0">완료</span>
+          <span id="convert-result-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold shrink-0">원본 유지 완료</span>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="convert-open-viewer-btn" class="flex-1 py-2 rounded-lg bg-white/[0.10] hover:bg-white/[0.16] text-[11px] font-semibold text-white">뷰어에서 열기</button>
-          <button type="button" id="convert-download-btn" class="flex-1 py-2 rounded-lg btn-pink-glass text-[11px] font-semibold">파일 다운로드</button>
+          <button type="button" id="convert-open-viewer-btn" class="flex-1 py-2 rounded-lg bg-[#1c1c22] hover:bg-[#26262e] border border-[#32323c] text-[11px] font-semibold text-white">뷰어에서 열기</button>
+          <button type="button" id="convert-download-btn" class="flex-1 py-2 rounded-lg bg-white text-black text-[11px] font-bold">파일 다운로드</button>
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" data-close-sheet="sheet-convert" class="px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/[0.08] text-[11.5px]">닫기</button>
-        <button type="button" id="convert-exec-btn" class="btn-pink-glass px-4 py-2 rounded-xl text-[12px] font-semibold">즉시 변환 실행</button>
+      <div class="flex justify-end gap-2 pt-2 pb-4 shrink-0 mt-auto">
+        <button type="button" data-close-sheet="sheet-convert" class="px-4 py-2.5 rounded-xl bg-[#16161c] border border-[#2c2c34] text-[12px] text-[#d4d4de]">닫기</button>
+        <button type="button" id="convert-exec-btn" class="px-5 py-2.5 rounded-xl bg-white text-black text-[12px] font-bold">변환 실행</button>
       </div>
-    </div>
-  </div>
+    </div>  </div>
 
   <!-- Bottom Sheet Modal: 내 바로가기 편집 (최대 8개 · 로컬 저장) -->
   <div id="sheet-shortcuts" class="sheet-backdrop">
@@ -1950,8 +2446,22 @@
         { id: 'd4', name: '마케팅_제안서_요약.pptx', type: 'PPTX', group: 'OFFICE', size: '4.1 MB', date: '2026-12-14', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
           content: ['슬라이드 1. 핵심 타깃', '무광고·무로그인을 원하는 학생·직장인'] },
         { id: 'd5', name: '월간_예산_정산표.xlsx', type: 'XLSX', group: 'OFFICE', size: '610 KB', date: '2026-12-10', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
-          content: ['2026년 12월 예산 정산', '- 스토어 등록비 및 로컬 우선 설계로 유지비 최소화'] }
+          content: ['2026년 12월 예산 정산', '- 스토어 등록비 및 로컬 우선 설계로 유지비 최소화'] },
+        { id: 'd6', name: '연간_업무계획서_초안.pdf', type: 'PDF', group: 'PDF', size: '1.4 MB', date: '2026-12-06', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
+          content: ['2026년 연간 업무계획서 초안', '- 분기별 핵심 목표 및 일정 요약'] },
+        { id: 'd7', name: '12월_주간_회의록.docx', type: 'DOCX', group: 'OFFICE', size: '310 KB', date: '2026-12-03', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
+          content: ['12월 주간 회의록', '- 주요 논의 사항 및 후속 조치 체크리스트'] },
+        { id: 'd8', name: '거래명세서_12월_정산.pdf', type: 'PDF', group: 'PDF', size: '540 KB', date: '2026-12-01', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
+          content: ['12월 거래명세서 정산본', '- 품목별 수량, 단가 및 합계 금액 확인'] },
+        { id: 'd9', name: '발주서_최종확인.pdf', type: 'PDF', group: 'PDF', size: '410 KB', date: '2026-11-28', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
+          content: ['발주서 최종 확인본', '- 납기 일정 및 검수 담당자 정보'] },
+        { id: 'd10', name: '안내문_공지사항.hwp', type: 'HWP', group: 'HWPX', size: '290 KB', date: '2026-11-25', bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null,
+          content: ['연말 운영 일정 안내문', '- 정기 점검 시간 및 문의 채널 안내'] }
       ],
+      homeSortDesc: true,
+      homeSelectMode: false,
+      homeSelectedIds: new Set(),
+      homeGridMode: false,
       selectedDocId: 'd1',
       docFilter: 'ALL',
       docMergeIds: new Set(),
@@ -2116,54 +2626,90 @@
       setTxt('row-bm-desc', `${bmCnt}개`);
       const gridEl = document.getElementById('home-recent-docs-grid');
       if (gridEl) {
-        const tab = state.homeRecentTab || 'ALL';
-        const docsFiltered = state.docs.filter(d => tab === 'ALL' || d.group === tab).slice(0, 8);
-        const badgeColor = () => '#000000;color:#ffffff';
-        const slots = [];
-        for (let i = 0; i < 8; i++) {
-          const doc = docsFiltered[i];
-          if (doc) {
-            const lines = (doc.content || []).slice(0, 3).map(l => escapeHtml(l));
-            slots.push(`
-              <div data-open-recent-doc="${doc.id}" class="cursor-pointer group rounded-xl bg-[#1a1a1e] border border-white/[0.10] hover:border-white/35 p-2.5 space-y-2 transition">
-                <div class="relative rounded-lg bg-black border border-white/[0.08] h-24 p-2.5 overflow-hidden">
-                  <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-white mb-1.5" style="background:${badgeColor(doc.type)};border:1px solid rgba(255,255,255,0.10);">${escapeHtml(doc.type)}</span>
-                  <div class="space-y-1 text-[9.5px] leading-tight text-[#aeb3c4]">
-                    ${lines.map(l => `<div class="truncate">${l}</div>`).join('')}
-                  </div>
-                  <button type="button" data-quick-convert-id="${doc.id}" class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/65 hover:bg-black text-[9px] text-[#e6e8f0] border border-white/10">변환</button>
+        const sortedDocs = [...state.docs].sort((a, b) => {
+          const cmp = String(a.date || '').localeCompare(String(b.date || ''));
+          return state.homeSortDesc === false ? cmp : -cmp;
+        });
+
+        const getBadge = (doc) => {
+          const t = (doc.type || '').toUpperCase();
+          if (t === 'HWP' || t === 'HWPX') return { txt: 'ㅎ', isChar: true };
+          if (t === 'DOCX' || t === 'DOC') return { txt: 'W', isChar: true };
+          if (t === 'XLSX' || t === 'XLS') return { txt: 'X', isChar: true };
+          if (t === 'PPTX' || t === 'PPT') return { txt: 'P', isChar: true };
+          return { txt: 'PDF', isChar: false };
+        };
+
+        const batchBar = document.getElementById('home-batch-bar');
+        const batchCnt = document.getElementById('home-batch-count');
+        const selLabel = document.getElementById('home-select-all-label');
+        if (batchBar) batchBar.classList.toggle('hidden', !state.homeSelectMode);
+        if (batchCnt) batchCnt.textContent = `${state.homeSelectedIds.size}개 선택됨`;
+        if (selLabel) selLabel.textContent = state.homeSelectMode && state.homeSelectedIds.size === sortedDocs.length ? '선택 해제' : '모두 선택';
+
+        if (state.homeGridMode) {
+          gridEl.className = 'grid grid-cols-2 gap-2 py-1';
+          gridEl.innerHTML = sortedDocs.map(doc => {
+            const b = getBadge(doc);
+            const checked = state.homeSelectedIds.has(doc.id);
+            return `
+              <div data-open-recent-doc="${doc.id}" class="cursor-pointer rounded-xl bg-[#131318] border ${checked ? 'border-[#a2a2ac]' : 'border-[#24242c]'} p-2.5 space-y-2 transition hover:border-[#3e3e48]">
+                <div class="flex items-center justify-between">
+                  <span class="v13-doc-badge ${b.isChar ? 'is-char' : ''}">${b.txt}</span>
+                  ${state.homeSelectMode
+                    ? `<span class="w-4 h-4 rounded-full border ${checked ? 'bg-white border-white text-black' : 'border-[#5a5a66]'} flex items-center justify-center text-[10px] font-bold">${checked ? '✓' : ''}</span>`
+                    : `<button type="button" data-quick-convert-id="${doc.id}" class="v13-doc-more" aria-label="문서 옵션"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>`}
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[11.5px] font-semibold text-white truncate">${escapeHtml(doc.name)}</div>
-                  <div class="text-[9.5px] text-[#7c7c82] flex items-center justify-between mt-0.5">
-                    <span>${escapeHtml(doc.size)}</span><span>${escapeHtml(doc.date)}</span>
-                  </div>
+                  <div class="v13-doc-name">${escapeHtml(doc.name)}</div>
+                  <div class="v13-doc-date">${escapeHtml(doc.date)}</div>
                 </div>
-              </div>`);
-          } else {
-            slots.push(`
-              <div class="rounded-xl bg-black/35 border border-dashed border-white/[0.08] p-2.5 space-y-2" aria-hidden="true">
-                <div class="rounded-lg h-24"></div>
-                <div class="h-[34px]"></div>
-              </div>`);
-          }
+              </div>`;
+          }).join('');
+        } else {
+          gridEl.className = '';
+          gridEl.innerHTML = sortedDocs.map(doc => {
+            const b = getBadge(doc);
+            const checked = state.homeSelectedIds.has(doc.id);
+            return `
+              <div data-open-recent-doc="${doc.id}" class="v13-doc-row">
+                ${state.homeSelectMode
+                  ? `<span class="w-4 h-4 rounded-full border shrink-0 ${checked ? 'bg-white border-white text-black' : 'border-[#5a5a66]'} flex items-center justify-center text-[10px] font-bold">${checked ? '✓' : ''}</span>`
+                  : ''}
+                <span class="v13-doc-badge ${b.isChar ? 'is-char' : ''}">${b.txt}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="v13-doc-name">${escapeHtml(doc.name)}</div>
+                  <div class="v13-doc-date">${escapeHtml(doc.date)}</div>
+                </div>
+                <button type="button" data-quick-convert-id="${doc.id}" class="v13-doc-more" aria-label="문서 옵션">
+                  <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                </button>
+              </div>`;
+          }).join('');
         }
-        gridEl.innerHTML = slots.join('');
 
-        gridEl.querySelectorAll('[data-open-recent-doc]').forEach(card => {
-          card.addEventListener('click', (e) => {
+        gridEl.querySelectorAll('[data-open-recent-doc]').forEach(row => {
+          row.addEventListener('click', (e) => {
             if (e.target.closest('[data-quick-convert-id]')) return;
+            const id = row.dataset.openRecentDoc;
+            if (state.homeSelectMode) {
+              if (state.homeSelectedIds.has(id)) state.homeSelectedIds.delete(id);
+              else state.homeSelectedIds.add(id);
+              renderHomeStats();
+              return;
+            }
             state.docFilter = 'ALL';
-            state.selectedDocId = card.dataset.openRecentDoc;
+            state.selectedDocId = id;
             switchView('docs');
           });
         });
         gridEl.querySelectorAll('[data-quick-convert-id]').forEach(btn => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            openConvertModal(btn.dataset.quickConvertId);
+            if (window.openConvertModal) openConvertModal(btn.dataset.quickConvertId);
           });
         });
+        if (window.lucide) lucide.createIcons();
       }
     }
 
@@ -2324,7 +2870,7 @@
 
       paper.classList.toggle('doc-paper-dark', state.docTheme === 'dark');
       paper.classList.toggle('doc-paper-light', state.docTheme === 'light');
-      paper.style.fontSize = Math.round(12.5 * (state.docZoom / 100)) + 'px';
+      paper.style.fontSize = (Math.round(10.5 * (state.docZoom / 100) * 10) / 10) + 'px';
 
       if (doc.locked) {
         paper.contentEditable = 'false';
@@ -3821,10 +4367,10 @@
       ]}
     ];
     const SHORTCUT_ALL = SHORTCUT_CATALOG.flatMap(g => g.items);
-    const DEFAULT_SHORTCUTS = ['hwp_to_pdf', 'scan', 'merge', 'ai_sum', 'sign', 'pdf_to_docx', 'text_mode', 'lock'];
+    const DEFAULT_SHORTCUTS = ['hwp_to_pdf', 'scan', 'merge', 'ai_sum'];
     let savedShortcuts = (() => {
       try {
-        const raw = localStorage.getItem('ai_office_shortcuts_v1');
+        const raw = localStorage.getItem('ai_office_shortcuts_v2');
         const arr = raw ? JSON.parse(raw) : null;
         return Array.isArray(arr) && arr.length ? arr : [...DEFAULT_SHORTCUTS];
       } catch (e) { return [...DEFAULT_SHORTCUTS]; }
@@ -3855,16 +4401,17 @@
     function renderHomeShortcuts() {
       const row = document.getElementById('home-shortcuts-row');
       const cnt = document.getElementById('home-shortcut-count');
-      if (cnt) cnt.textContent = `${savedShortcuts.length}개`;
+      const visible = savedShortcuts.slice(0, 4);
+      if (cnt) cnt.textContent = `${visible.length}개`;
       if (!row) return;
-      row.innerHTML = savedShortcuts.map((id) => {
+      row.innerHTML = visible.map((id) => {
         const it = SHORTCUT_ALL.find(x => x.id === id);
         if (!it) return '';
-        return `<button type="button" data-run-shortcut="${it.id}" class="py-3.5 px-2 rounded-2xl bg-[#1a1a1e] hover:bg-[#222227] border border-white/[0.10] flex flex-col items-center justify-center gap-2 transition active:scale-95">
-          <span class="w-10 h-10 rounded-xl bg-black border border-white/20 text-white flex items-center justify-center">
-            <i data-lucide="${it.icon}" class="w-5 h-5"></i>
+        return `<button type="button" data-run-shortcut="${it.id}" class="v13-shortcut-card">
+          <span class="v13-shortcut-icon">
+            <i data-lucide="${it.icon}" class="w-4 h-4"></i>
           </span>
-          <span class="text-[9.5px] font-medium text-white leading-tight whitespace-nowrap">${it.label}</span>
+          <span class="text-[10.5px] font-medium text-[#e2e2ea] leading-tight whitespace-nowrap">${it.label}</span>
         </button>`;
       }).join('');
       row.querySelectorAll('[data-run-shortcut]').forEach(b => b.addEventListener('click', () => runShortcutAction(b.dataset.runShortcut)));
@@ -3884,7 +4431,7 @@
               ${g.items.map(it => {
                 const idx = draftShortcuts.indexOf(it.id);
                 const active = idx !== -1;
-                return `<button type="button" data-toggle-shortcut="${it.id}" class="relative p-2.5 rounded-xl border ${active ? 'border-white bg-white/15' : 'border-white/[0.07] bg-white/[0.04]'} flex flex-col items-center gap-1 text-[10.5px] transition">
+                return `<button type="button" data-toggle-shortcut="${it.id}" class="relative p-2.5 rounded-xl border ${active ? 'border-transparent bg-black' : 'border-white/[0.07] bg-white/[0.04]'} flex flex-col items-center gap-1 text-[10.5px] transition">
                   ${active ? `<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-white text-black text-[9px] font-bold flex items-center justify-center">${idx + 1}</span>` : ''}
                   <i data-lucide="${it.icon}" class="w-4 h-4 text-white"></i>
                   <span class="text-[#e6e8f0] font-medium">${it.label}</span>
@@ -3925,6 +4472,61 @@
 
       // Nav & sheet triggers
       document.getElementById('brand-home-btn').addEventListener('click', () => switchView('home'));
+
+      // v13 Filing Folder tabs (최근 문서 · 변환 · 스캔 · 전자서명)
+      document.querySelectorAll('[data-filing-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.filingTab;
+          if (t === 'recent') { switchView('home'); return; }
+          if (t === 'convert') { document.getElementById('nav-convert-btn')?.click(); return; }
+          if (t === 'scan') { document.getElementById('nav-scan-btn')?.click(); return; }
+          if (t === 'sign') { switchView('docs'); openSheet('sheet-sign'); return; }
+        });
+      });
+
+      // v13 Utility bar: 날짜 정렬 · 모두 선택 · 보기 전환
+      const sortBtn = document.getElementById('home-sort-date-btn');
+      if (sortBtn) sortBtn.addEventListener('click', () => {
+        state.homeSortDesc = !state.homeSortDesc;
+        const ic = document.getElementById('home-sort-date-icon');
+        if (ic) ic.setAttribute('data-lucide', state.homeSortDesc ? 'arrow-down' : 'arrow-up');
+        renderHomeStats();
+      });
+      const selAllBtn = document.getElementById('home-select-all-btn');
+      if (selAllBtn) selAllBtn.addEventListener('click', () => {
+        if (!state.homeSelectMode) {
+          state.homeSelectMode = true;
+          state.homeSelectedIds = new Set(state.docs.map(d => d.id));
+        } else if (state.homeSelectedIds.size < state.docs.length) {
+          state.homeSelectedIds = new Set(state.docs.map(d => d.id));
+        } else {
+          state.homeSelectMode = false;
+          state.homeSelectedIds.clear();
+        }
+        renderHomeStats();
+      });
+      const batchCancelBtn = document.getElementById('home-batch-cancel-btn');
+      if (batchCancelBtn) batchCancelBtn.addEventListener('click', () => {
+        state.homeSelectMode = false;
+        state.homeSelectedIds.clear();
+        renderHomeStats();
+      });
+      const batchMergeBtn = document.getElementById('home-batch-merge-btn');
+      if (batchMergeBtn) batchMergeBtn.addEventListener('click', () => {
+        if (state.homeSelectedIds.size < 2) return showToast('병합할 문서를 2개 이상 선택해 주세요.');
+        state.docMergeIds = new Set(state.homeSelectedIds);
+        state.homeSelectMode = false;
+        state.homeSelectedIds.clear();
+        renderHomeStats();
+        if (typeof openMergeModal === 'function') openMergeModal();
+      });
+      const viewModeBtn = document.getElementById('home-view-mode-btn');
+      if (viewModeBtn) viewModeBtn.addEventListener('click', () => {
+        state.homeGridMode = !state.homeGridMode;
+        const ic = document.getElementById('home-view-mode-icon');
+        if (ic) ic.setAttribute('data-lucide', state.homeGridMode ? 'list' : 'grid-3x3');
+        renderHomeStats();
+      });
       document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.nav)));
       document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.goto)));
       document.getElementById('open-menu-sheet-btn').addEventListener('click', () => openSheet('sheet-menu'));
@@ -4594,7 +5196,31 @@
         return { blob: new Blob([pdf], { type: 'application/pdf' }), ext: 'pdf' };
       }
 
+      function syncConvertSourceTicker() {
+        const sel = document.getElementById('convert-source-select');
+        const tkr = document.getElementById('convert-source-ticker');
+        const dd = document.getElementById('convert-source-dropdown');
+        if (!sel || !tkr) return;
+        const opt = sel.options[sel.selectedIndex];
+        tkr.textContent = opt ? opt.textContent : '원본 파일을 선택하세요';
+        if (dd) {
+          dd.innerHTML = Array.from(sel.options).map(o => {
+            const active = o.value === sel.value;
+            return `<button type="button" data-conv-dd-val="${escapeHtml(o.value)}" class="conv-dropdown-item ${active ? 'is-active' : ''}" role="option" aria-selected="${active}">${active ? '✓ ' : ''}<span class="truncate">${escapeHtml(o.textContent)}</span></button>`;
+          }).join('');
+          dd.querySelectorAll('[data-conv-dd-val]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              sel.value = btn.dataset.convDdVal;
+              sel.dispatchEvent(new Event('change'));
+              dd.classList.add('hidden');
+              document.getElementById('convert-source-trigger')?.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      }
       function updateConvertFlowLabel() {
+        syncConvertSourceTicker();
         const sel = document.getElementById('convert-source-select');
         const lbl = document.getElementById('convert-flow-label');
         if (!sel || !lbl) return;
@@ -4630,13 +5256,104 @@
       const homeConvBtn = document.getElementById('home-open-convert-btn');
       if (homeConvBtn) homeConvBtn.addEventListener('click', () => openConvertModal(state.selectedDocId));
 
+      const convSrcTrigger = document.getElementById('convert-source-trigger');
+      const convSrcDropdown = document.getElementById('convert-source-dropdown');
+      if (convSrcTrigger && convSrcDropdown) {
+        convSrcTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          syncConvertSourceTicker();
+          const willOpen = convSrcDropdown.classList.contains('hidden');
+          convSrcDropdown.classList.toggle('hidden', !willOpen);
+          convSrcTrigger.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('click', (e) => {
+          if (!convSrcDropdown.classList.contains('hidden') && !e.target.closest('#convert-source-trigger') && !e.target.closest('#convert-source-dropdown')) {
+            convSrcDropdown.classList.add('hidden');
+            convSrcTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
       const convSrcSelect = document.getElementById('convert-source-select');
       if (convSrcSelect) convSrcSelect.addEventListener('change', updateConvertFlowLabel);
 
+      let lastConvertedBlob = null;
+      const IMG_FMTS = ['PNG', 'JPG', 'JPEG', 'WEBP', 'BMP', 'GIF'];
+      const buildExactPdfFromJpeg = (jpegBytes, imgW, imgH) => {
+        const enc = new TextEncoder();
+        const ptW = imgW;
+        const ptH = imgH;
+        const parts = [];
+        const offsets = [0];
+        let pos = 0;
+        const pushStr = (s) => { const b = enc.encode(s); parts.push(b); pos += b.length; };
+        const pushBytes = (b) => { parts.push(b); pos += b.length; };
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+        offsets.push(pos); pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        offsets.push(pos); pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+        offsets.push(pos); pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 4 0 R >> >> /MediaBox [0 0 ${ptW} ${ptH}] /Contents 5 0 R >>\nendobj\n`);
+        offsets.push(pos); pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+        pushBytes(jpegBytes); pushStr('\nendstream\nendobj\n');
+        const contentStream = `q\n${ptW} 0 0 ${ptH} 0 0 cm\n/Im0 Do\nQ\n`;
+        offsets.push(pos); pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+        const xrefPos = pos;
+        pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+        for (let i = 1; i < offsets.length; i++) {
+          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+        return new Blob(parts, { type: 'application/pdf' });
+      };
+
+      const convertImageLossless = (dataUrl, targetFmt) => new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          if (targetFmt === 'JPG' || targetFmt === 'JPEG' || targetFmt === 'BMP' || targetFmt === 'PDF') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+          if (targetFmt === 'PDF') {
+            c.toBlob(async (jb) => {
+              if (!jb) return reject(new Error('PDF 생성 실패'));
+              const bytes = new Uint8Array(await jb.arrayBuffer());
+              resolve({ blob: buildExactPdfFromJpeg(bytes, w, h), w, h });
+            }, 'image/jpeg', 0.98);
+            return;
+          }
+          const mimeMap = { PNG: 'image/png', JPG: 'image/jpeg', JPEG: 'image/jpeg', WEBP: 'image/webp', BMP: 'image/bmp' };
+          const mime = mimeMap[targetFmt] || 'image/png';
+          c.toBlob((blob) => {
+            if (!blob) return reject(new Error('이미지 변환 실패'));
+            resolve({ blob, w, h });
+          }, mime, 1.0);
+        };
+        img.onerror = () => reject(new Error('이미지 원본을 불러올 수 없습니다.'));
+        img.src = dataUrl;
+      });
+
+      const refreshConvMeta = () => {
+        const sel = document.getElementById('convert-source-select');
+        const box = document.getElementById('convert-source-meta');
+        const txt = document.getElementById('convert-source-meta-txt');
+        const src = state.docs.find(d => d.id === (sel ? sel.value : ''));
+        if (!src || !box || !txt) return;
+        const dim = src.imgWidth && src.imgHeight ? ` · ${src.imgWidth}×${src.imgHeight}px` : '';
+        txt.textContent = `${src.type} · ${src.size}${dim}`;
+        box.classList.remove('hidden');
+      };
+
       document.querySelectorAll('[data-conv-target]').forEach(btn => btn.addEventListener('click', () => {
         convTargetFmt = btn.dataset.convTarget;
-        document.querySelectorAll('[data-conv-target]').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.conv-target-btn').forEach(b => b.classList.toggle('active', b.dataset.convTarget === convTargetFmt));
+        document.querySelectorAll('.conv-pair-tile').forEach(b => b.classList.toggle('is-selected', b === btn));
         updateConvertFlowLabel();
+        refreshConvMeta();
       }));
 
       const convLocalFile = document.getElementById('convert-local-file');
@@ -4644,30 +5361,89 @@
         convLocalFile.addEventListener('change', e => {
           const f = e.target.files[0]; if (!f) return;
           const ext = (f.name.split('.').pop() || 'PDF').toUpperCase();
-          const grp = ext === 'PDF' ? 'PDF' : ['HWP','HWPX'].includes(ext) ? 'HWPX' : 'OFFICE';
+          const isImg = f.type.startsWith('image/') || IMG_FMTS.includes(ext);
+          const grp = isImg ? 'IMG' : ext === 'PDF' ? 'PDF' : ['HWP','HWPX'].includes(ext) ? 'HWPX' : 'OFFICE';
           const today = new Date().toISOString().slice(0, 10);
-          const newDoc = { id: 'cf_' + Date.now(), name: f.name, type: ext, group: grp, size: Math.max(1, Math.round(f.size/1024)) + ' KB', date: today, bookmarked: false, locked: false, password: '', signature: null, memo: '', inkData: null, content: [`불러온 파일: ${f.name}`, `원본 형식: ${ext} · 크기: ${Math.max(1, Math.round(f.size/1024))} KB`] };
-          state.docs.unshift(newDoc);
-          openConvertModal(newDoc.id, ext === 'PDF' ? 'DOCX' : 'PDF');
-          showToast('파일을 불러왔습니다. 변환 형식을 선택하세요.');
-          convLocalFile.value = '';
+          const newDoc = {
+            id: 'cf_' + Date.now(),
+            name: f.name,
+            type: ext,
+            group: grp,
+            size: Math.max(1, Math.round(f.size / 1024)) + ' KB',
+            date: today,
+            bookmarked: false,
+            locked: false,
+            password: '',
+            signature: null,
+            memo: '',
+            inkData: null,
+            content: [`불러온 파일: ${f.name}`, `원본 형식: ${ext} · 크기: ${Math.max(1, Math.round(f.size / 1024))} KB`]
+          };
+          const finalizeLoad = () => {
+            state.docs.unshift(newDoc);
+            openConvertModal(newDoc.id, isImg ? 'PDF' : (ext === 'PDF' ? 'DOCX' : 'PDF'));
+            refreshConvMeta();
+            showToast('원본 파일을 불러왔습니다. 변환 형식을 선택하세요.');
+            convLocalFile.value = '';
+          };
+          if (isImg) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              newDoc.rawDataUrl = reader.result;
+              const im = new Image();
+              im.onload = () => {
+                newDoc.imgWidth = im.naturalWidth;
+                newDoc.imgHeight = im.naturalHeight;
+                newDoc.content.push(`원본 해상도: ${im.naturalWidth}×${im.naturalHeight}px (무변형 유지)`);
+                finalizeLoad();
+              };
+              im.onerror = finalizeLoad;
+              im.src = reader.result;
+            };
+            reader.readAsDataURL(f);
+          } else {
+            const reader = new FileReader();
+            if (['TXT', 'MD', 'CSV'].includes(ext)) {
+              reader.onload = () => {
+                const lines = String(reader.result || '').split(/\r?\n/);
+                newDoc.content = lines.length ? lines : newDoc.content;
+                finalizeLoad();
+              };
+              reader.readAsText(f, 'utf-8');
+            } else {
+              finalizeLoad();
+            }
+          }
         });
       }
 
       const convExecBtn = document.getElementById('convert-exec-btn');
       if (convExecBtn) {
-        convExecBtn.addEventListener('click', () => {
+        convExecBtn.addEventListener('click', async () => {
           const sel = document.getElementById('convert-source-select');
           const src = state.docs.find(d => d.id === (sel ? sel.value : '')) || state.docs[0];
-          if (!src) return showToast('변환할 문서를 선택하세요.');
+          if (!src) return showToast('변환할 파일이나 이미지를 선택하세요.');
           const base = src.name.replace(/\.[^.]+$/, '');
           const extLower = convTargetFmt.toLowerCase();
-          const newGroup = convTargetFmt === 'PDF' ? 'PDF' : convTargetFmt === 'HWPX' ? 'HWPX' : 'OFFICE';
+          const newGroup = IMG_FMTS.includes(convTargetFmt) ? 'IMG' : convTargetFmt === 'PDF' ? 'PDF' : convTargetFmt === 'HWPX' ? 'HWPX' : 'OFFICE';
           const today = new Date().toISOString().slice(0, 10);
+          lastConvertedBlob = null;
+          let extraMeta = '';
+
+          if (src.rawDataUrl && (IMG_FMTS.includes(convTargetFmt) || convTargetFmt === 'PDF')) {
+            try {
+              const res = await convertImageLossless(src.rawDataUrl, convTargetFmt);
+              lastConvertedBlob = res.blob;
+              extraMeta = `${res.w}×${res.h}px 원본 그대로`;
+            } catch (err) {
+              return showToast(err.message || '이미지 변환 중 오류가 발생했습니다.');
+            }
+          }
+
           const converted = {
             ...src,
             id: 'conv_' + Date.now(),
-            name: `${base}_변환.${extLower}`,
+            name: `${base}.${extLower}`,
             type: convTargetFmt,
             group: newGroup,
             date: today,
@@ -4681,9 +5457,11 @@
           renderDocs();
           const resBox = document.getElementById('convert-result-box');
           const resName = document.getElementById('convert-result-name');
+          const resBadge = document.getElementById('convert-result-badge');
           if (resName) resName.textContent = converted.name;
+          if (resBadge) resBadge.textContent = extraMeta || '원본 내용 유지';
           if (resBox) resBox.classList.remove('hidden');
-          showToast(`${convTargetFmt} 변환 완료!`);
+          showToast(`${src.type}를 ${convTargetFmt}로 변환 완료!`);
         });
       }
 
@@ -4701,7 +5479,7 @@
       if (convDownloadBtn) {
         convDownloadBtn.addEventListener('click', () => {
           if (!lastConvertedDoc) return;
-          const { blob } = buildLocalDownloadBlob(lastConvertedDoc, lastConvertedDoc.type);
+          const blob = lastConvertedBlob || buildLocalDownloadBlob(lastConvertedDoc, lastConvertedDoc.type).blob;
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url; a.download = lastConvertedDoc.name;
@@ -5335,7 +6113,7 @@
       });
       document.getElementById('shortcuts-save-btn')?.addEventListener('click', () => {
         savedShortcuts = [...draftShortcuts];
-        try { localStorage.setItem('ai_office_shortcuts_v1', JSON.stringify(savedShortcuts)); } catch (e) {}
+        try { localStorage.setItem('ai_office_shortcuts_v2', JSON.stringify(savedShortcuts)); } catch (e) {}
         renderHomeShortcuts();
         closeSheet('sheet-shortcuts');
         showToast('바로가기가 저장되었습니다.');
@@ -5509,13 +6287,13 @@
 
 <style id="ao-ai-chat-style">
   .ao-ai-fab {
-    position: fixed; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    position: fixed; right: 12px; bottom: calc(60px + env(safe-area-inset-bottom, 0px));
     z-index: 95; width: 42px; height: 42px; border-radius: 50%;
-    border: 1.8px solid rgba(56, 189, 248, 0.78);
-    background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    color: #38bdf8; font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
+    border: 1.5px solid rgba(251, 146, 60, 0.48);
+    background: rgba(249, 115, 22, 0.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: rgba(251, 146, 60, 0.72); font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.14);
     transition: transform 0.14s ease, opacity 0.18s ease;
     touch-action: none; user-select: none;
   }
