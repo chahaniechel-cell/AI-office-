@@ -775,7 +775,7 @@
       opacity: 0.88;
     }
     .v13-filing-body {
-      background: #2e2d32;
+      background: #212025;
       border-left: 1.2px solid #3c3c44;
       border-right: 1.2px solid #3c3c44;
       border-bottom: 1.2px solid #3c3c44;
@@ -966,6 +966,9 @@
       transition: none !important;
       animation: none !important;
     }
+    .bottom-dock-wrap {
+      z-index: 90 !important;
+    }
     #sheet-convert .sheet-panel {
       width: 100% !important;
       max-width: 100% !important;
@@ -975,7 +978,7 @@
       border-radius: 0 !important;
       border: none !important;
       background: #000000 !important;
-      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+      padding: 12px 16px calc(84px + env(safe-area-inset-bottom, 0px)) !important;
       display: flex !important;
       flex-direction: column !important;
       overflow-y: auto !important;
@@ -983,16 +986,32 @@
       transition: none !important;
       animation: none !important;
     }
+    #sheet-convert .conv-section {
+      margin-top: 52px !important;
+    }
+    #sheet-convert .conv-section + .conv-section {
+      margin-top: 84px !important;
+    }
+    #sheet-convert .conv-section-title {
+      margin-bottom: 4px !important;
+    }
+    #sheet-convert .conv-ext-title {
+      margin-bottom: 10px !important;
+    }
+    #sheet-convert #convert-summary-bar {
+      margin-top: 48px !important;
+    }
     .conv-pair-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      column-gap: 8px;
+      row-gap: 0px;
     }
     .conv-pair-tile {
       background: transparent;
       border: none;
       border-radius: 12px;
-      padding: 8px 4px;
+      padding: 5px 4px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1029,7 +1048,7 @@
     .conv-pair-label {
       font-size: 11px;
       font-weight: 500;
-      color: #8e8e98;
+      color: #7b7b84;
       text-align: center;
       line-height: 1.25;
       white-space: nowrap;
@@ -1208,7 +1227,7 @@
             <!-- 탭 2: 변환 -->
             <path d="M154,63 L167,17 Q170,9 178,9 L270,9 Q278,9 281,17 L294,63 Z" fill="#1c1c22" stroke="#383840" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
             <!-- 활성 탭 1 (최근 문서) + 우측 상단 둥근 어깨 채움 (계단·깨짐 없음) -->
-            <path d="M0.6,80 L0.6,18 Q0.6,1 18,1 L134,1 Q148,1 153,15 L163,49 Q168,61 182,61 L594,61 Q613.4,61 613.4,80 Z" fill="#2e2d32"/>
+            <path d="M0.6,80 L0.6,18 Q0.6,1 18,1 L134,1 Q148,1 153,15 L163,49 Q168,61 182,61 L594,61 Q613.4,61 613.4,80 Z" fill="#212025"/>
             <!-- 외곽선만 매끄럽게 연결 (하단 바디 좌우 테두리와 직선 이음) -->
             <path d="M0.6,80 L0.6,18 Q0.6,1 18,1 L134,1 Q148,1 153,15 L163,49 Q168,61 182,61 L594,61 Q613.4,61 613.4,80" fill="none" stroke="#3c3c44" stroke-width="1.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
           </svg>
@@ -1931,12 +1950,15 @@
 
       <!-- Step 1: 원본 파일/이미지 불러오기 또는 선택 -->
       <div class="space-y-2 shrink-0">
-        <div class="flex items-center justify-between">
-          <label class="text-[11.5px] font-semibold text-[#e4e4ec]">원본 파일 · 이미지 선택</label>
-          <label class="text-[11px] font-medium cursor-pointer px-2.5 py-1 rounded-lg bg-[#16161c] hover:bg-[#202028] border border-[#32323c] text-[#f4f4f8] flex items-center gap-1">
-            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i><span>파일·이미지 불러오기</span>
-            <input id="convert-local-file" type="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*" class="hidden" />
-          </label>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <label class="text-[11px] font-semibold text-[#e4e4ec] whitespace-nowrap shrink-0">원본 파일 · 이미지 선택</label>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label class="text-[10.5px] font-medium cursor-pointer px-2 py-1 rounded-lg bg-[#16161c] hover:bg-[#202028] border border-[#32323c] text-[#f4f4f8] flex items-center gap-1 whitespace-nowrap">
+              <i data-lucide="folder-plus" class="w-3 h-3"></i><span>파일·이미지 불러오기</span>
+              <input id="convert-local-file" type="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*" class="hidden" />
+            </label>
+            <button type="button" id="convert-exec-btn-top" class="text-[10.5px] font-semibold cursor-pointer px-2.5 py-1 rounded-lg bg-[#16161c] hover:bg-[#202028] border border-[#32323c] whitespace-nowrap shrink-0" style="color: rgba(251, 146, 60, 0.8);">변환 실행</button>
+          </div>
         </div>
         <div class="relative">
           <button type="button" id="convert-source-trigger" class="conv-ticker-wrap cursor-pointer text-left" aria-haspopup="listbox" aria-expanded="false">
@@ -1948,15 +1970,15 @@
           <div id="convert-source-dropdown" class="conv-dropdown-panel hidden" role="listbox" aria-label="원본 파일 목록"></div>
           <select id="convert-source-select" class="hidden" aria-hidden="true"></select>
         </div>
-        <div id="convert-source-meta" class="hidden px-3 py-2 rounded-xl bg-[#0e0e12] border border-[#22222a] text-[10.5px] text-[#a2a2ac] flex items-center justify-between">
+        <div id="convert-source-meta" class="hidden px-3 py-2 rounded-xl bg-[#0e0e12] border border-[#22222a] text-[10.5px] text-[#8e8e98] flex items-center justify-between">
           <span id="convert-source-meta-txt" class="truncate"></span>
-          <span class="text-[#787886] shrink-0 ml-2">원본 유지</span>
+          <span class="text-[#6b6b77] shrink-0 ml-2">원본 유지</span>
         </div>
       </div>
 
       <!-- PDF로 변환 -->
-      <div class="space-y-2 shrink-0">
-        <h4 class="text-[12px] font-bold text-[#f4f4f8]">PDF로 변환</h4>
+      <div class="conv-section shrink-0">
+        <h4 class="conv-section-title text-[12px] font-bold text-[#f4f4f8]">PDF로 변환</h4>
         <div class="conv-pair-grid">
           <button type="button" data-conv-pair="DOCX:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="conv-pair-label">Word를 PDF로</span></button>
           <button type="button" data-conv-pair="XLSX:PDF" data-conv-target="PDF" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="table-2" class="w-4 h-4"></i></span><span class="conv-pair-label">Excel을 PDF로</span></button>
@@ -1968,8 +1990,8 @@
       </div>
 
       <!-- PDF에서 변환 -->
-      <div class="space-y-2 shrink-0">
-        <h4 class="text-[12px] font-bold text-[#f4f4f8]">PDF에서 변환</h4>
+      <div class="conv-section shrink-0">
+        <h4 class="conv-section-title text-[12px] font-bold text-[#f4f4f8]">PDF에서 변환</h4>
         <div class="conv-pair-grid">
           <button type="button" data-conv-pair="PDF:DOCX" data-conv-target="DOCX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 Word로</span></button>
           <button type="button" data-conv-pair="PDF:XLSX" data-conv-target="XLSX" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="table-2" class="w-4 h-4"></i></span><span class="conv-pair-label">PDF를 Excel로</span></button>
@@ -1981,8 +2003,8 @@
       </div>
 
       <!-- 이미지 · 문서 상호 변환 -->
-      <div class="space-y-2 shrink-0">
-        <h4 class="text-[12px] font-bold text-[#f4f4f8]">이미지 · 문서 변환</h4>
+      <div class="conv-section shrink-0">
+        <h4 class="conv-section-title text-[12px] font-bold text-[#f4f4f8]">이미지 · 문서 변환</h4>
         <div class="conv-pair-grid">
           <button type="button" data-conv-pair="PNG:JPG" data-conv-target="JPG" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">PNG를 JPG로</span></button>
           <button type="button" data-conv-pair="JPG:PNG" data-conv-target="PNG" class="conv-pair-tile"><span class="conv-pair-icon"><i data-lucide="image" class="w-4 h-4"></i></span><span class="conv-pair-label">JPG를 PNG로</span></button>
@@ -1997,8 +2019,8 @@
       </div>
 
       <!-- 직접 확장자 선택 -->
-      <div class="space-y-1.5 shrink-0">
-        <label class="text-[11px] font-semibold text-[#b8b8c4] block">전체 확장자 직접 선택</label>
+      <div class="conv-section shrink-0">
+        <label class="conv-section-title conv-ext-title text-[11px] font-semibold text-[#b8b8c4] block">전체 확장자 직접 선택</label>
         <div class="flex flex-wrap gap-1.5">
           <button type="button" data-conv-target="PDF" class="conv-target-btn tab-pill active px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.pdf</button>
           <button type="button" data-conv-target="HWPX" class="conv-target-btn tab-pill px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold">.hwpx</button>
@@ -2014,14 +2036,8 @@
         </div>
       </div>
 
-      <!-- 변환 상태 및 원본 유지 안내 -->
-      <div id="convert-summary-bar" class="rounded-xl bg-[#111115] border border-[#24242c] px-3 py-2.5 space-y-1 shrink-0">
-        <div class="flex items-center justify-between text-[11.5px]">
-          <span id="convert-flow-label" class="text-[#f4f4f8] font-semibold truncate">원본을 PDF로</span>
-          <span class="text-[10px] text-[#9a9aa4] shrink-0">로컬 0원 · 무변형 처리</span>
-        </div>
-        <p class="text-[9.5px] text-[#6e6e7a] leading-snug">이미지는 원본 픽셀·해상도 100% 그대로 변환됩니다. 복잡한 HWP·오피스 바이너리 서식(폰트·레이아웃·페이지)의 완전 무손실 변환은 추후 앱 네이티브 엔진과 연동됩니다.</p>
-      </div>
+      <!-- JS 호환용 숨김 상태 라벨 -->
+      <span id="convert-flow-label" class="hidden" aria-hidden="true">원본을 PDF로</span>
 
       <!-- 변환 완료 결과 영역 -->
       <div id="convert-result-box" class="hidden rounded-xl bg-[#0e1914] border border-emerald-500/35 p-3 space-y-2 shrink-0">
@@ -2035,10 +2051,7 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-2 pb-4 shrink-0 mt-auto">
-        <button type="button" data-close-sheet="sheet-convert" class="px-4 py-2.5 rounded-xl bg-[#16161c] border border-[#2c2c34] text-[12px] text-[#d4d4de]">닫기</button>
-        <button type="button" id="convert-exec-btn" class="px-5 py-2.5 rounded-xl bg-white text-black text-[12px] font-bold">변환 실행</button>
-      </div>
+      <button type="button" id="convert-exec-btn" class="hidden" aria-hidden="true">변환 실행</button>
     </div>  </div>
 
   <!-- Bottom Sheet Modal: 내 바로가기 편집 (최대 8개 · 로컬 저장) -->
@@ -2587,6 +2600,8 @@
       document.getElementById('header-sub').classList.toggle('hidden', isHome);
       if (!isHome) document.getElementById('sub-header-title').textContent = SUB_TITLES[view] || '메뉴';
       ['home','docs','clean','tools','studio'].forEach(v => { const el = document.getElementById('view-' + v); if (el) el.classList.toggle('hidden', v !== view); });
+      const convSheetEl = document.getElementById('sheet-convert');
+      if (convSheetEl && convSheetEl.classList.contains('open')) convSheetEl.classList.remove('open');
       document.querySelectorAll('.nav-item[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === view));
       const dockList = LIVE_DOCK_RIGHT_MENUS[view] || LIVE_DOCK_RIGHT_MENUS.home;
       currentDockAction = dockList[0].act;
@@ -5414,6 +5429,13 @@
               finalizeLoad();
             }
           }
+        });
+      }
+
+      const convExecBtnTop = document.getElementById('convert-exec-btn-top');
+      if (convExecBtnTop) {
+        convExecBtnTop.addEventListener('click', () => {
+          document.getElementById('convert-exec-btn')?.click();
         });
       }
 
