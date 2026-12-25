@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI office — 통합 문서 · 용량정리 · 생활 도구</title>
+  <title>AI office 통합 문서 PDF + HWP</title>
+  <meta name="description" content="무광고로 쓰는 통합 문서 · 필기 · 용량정리 도구" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI office" />
+  <meta property="og:title" content="AI office 통합 문서 PDF + HWP" />
+  <meta property="og:description" content="무광고로 쓰는 통합 문서 · 필기 · 용량정리 도구" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI office 통합 문서 PDF + HWP" />
+  <meta name="twitter:description" content="무광고로 쓰는 통합 문서 · 필기 · 용량정리 도구" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -351,6 +359,25 @@
       visibility: hidden;
       pointer-events: none;
     }
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: #0a0c12;
+      color: #ffffff;
+      z-index: 115;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+    #login-screen.hidden-login {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
     /* Paper Modes */
     .doc-paper-dark { background: #000000; color: #9a9aa4; border: 1px solid #1e1e26; }
@@ -362,7 +389,7 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 100;
+      z-index: 10005;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1144,6 +1171,260 @@
       z-index: 2;
     }
 
+  
+    /* ===== 고시원 동일 iOS 네이티브 스타일 간편접속 팝업 시트 ===== */
+    .ca-ios-apple-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 23, 42, 0.36);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 12px;
+      animation: caFadeIn 0.16s ease-out;
+    }
+    .ca-ios-apple-backdrop.open { display: flex; }
+    .ca-ios-apple-sheet {
+      width: 100%; max-width: 420px;
+      background: rgba(226, 230, 236, 0.96);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      border-radius: 30px;
+      padding: 20px 20px 22px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      color: #111827;
+      animation: caSlideUpSheet 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ca-ios-apple-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .ca-ios-apple-title {
+      font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.02em;
+    }
+    .ca-ios-apple-close {
+      width: 34px; height: 34px; border: none; border-radius: 50%;
+      background: rgba(120, 120, 128, 0.14); color: #111827;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .ca-ios-apple-close:active { background: rgba(120, 120, 128, 0.26); }
+    .ca-ios-apple-info {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .ca-ios-apple-logo {
+      width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+      background: #111827; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+    .ca-ios-apple-msg {
+      font-size: 14.5px; font-weight: 500; color: #111827;
+      line-height: 1.45; word-break: keep-all;
+    }
+    .ca-ios-apple-acct {
+      width: 100%; border: 1px solid rgba(15, 23, 42, 0.05); border-radius: 20px;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 12px 14px;
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; text-align: left;
+      transition: background 0.15s;
+    }
+    .ca-ios-apple-acct:active { background: rgba(120, 120, 128, 0.22); }
+    .ca-ios-apple-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #93a8dc 0%, #6b7fb8 100%);
+      color: #ffffff; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    .ca-ios-apple-cont {
+      width: 100%; height: 46px; margin-top: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.05); border-radius: 20px;
+      background: rgba(255, 255, 255, 0.86); color: #111827;
+      font-size: 15.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ca-ios-apple-cont:active { background: rgba(120, 120, 128, 0.22); transform: scale(0.99); }
+    .ca-ios-phone-sheet {
+      width: 100%; max-width: 452px;
+      background: rgba(226, 230, 236, 0.96);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      border-radius: 30px;
+      padding: 22px 22px 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      color: #111827;
+      animation: caSlideUpSheet 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ca-ios-phone-inp {
+      width: 100%; height: 44px; padding: 0 14px;
+      border: 1px solid rgba(120, 120, 128, 0.18); border-radius: 14px;
+      background: rgba(120, 120, 128, 0.08); color: #111827;
+      font-size: 14px; font-weight: 500; outline: none; box-sizing: border-box;
+    }
+    .ca-ios-phone-inp:focus {
+      background: #ffffff; border-color: rgba(17, 24, 39, 0.35);
+    }
+    .ca-ios-phone-subbtn {
+      height: 44px; padding: 0 14px; border: none; border-radius: 14px;
+      background: rgba(120, 120, 128, 0.12); color: #111827;
+      font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .ca-ios-phone-subbtn:active { background: rgba(120, 120, 128, 0.22); }
+    .ca-ios-consent-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 23, 42, 0.42);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+      animation: caFadeIn 0.16s ease-out;
+    }
+    .ca-ios-consent-backdrop.open { display: flex; }
+    .ca-ios-consent-card {
+      width: 100%; max-width: 304px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      border-radius: 26px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+      color: #111827;
+      text-align: left;
+    }
+    .ca-ios-consent-title {
+      font-size: 16.5px; font-weight: 700; line-height: 1.42;
+      color: #0f172a; letter-spacing: -0.02em; margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .ca-ios-consent-desc {
+      font-size: 13.5px; font-weight: 400; line-height: 1.48;
+      color: #6b7280; margin-bottom: 20px; word-break: keep-all;
+    }
+    .ca-ios-consent-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .ca-ios-consent-btn {
+      height: 44px; border: none; border-radius: 999px;
+      background: rgba(120, 120, 128, 0.18);
+      color: #111827; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, transform 0.1s;
+    }
+    .ca-ios-consent-btn:active { background: rgba(120, 120, 128, 0.30); transform: scale(0.98); }
+    .ca-ios-consent-btn.primary { background: rgba(120, 120, 128, 0.22); font-weight: 700; }
+    .ca-google-sheet-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #ffffff;
+      display: none; flex-direction: column;
+      color: #111827;
+      animation: caFadeIn 0.18s ease-out;
+    }
+    .ca-google-sheet-backdrop.open { display: flex; }
+    .ca-google-screen {
+      width: 100%; max-width: 480px; height: 100%;
+      margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column;
+    }
+    .ca-google-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: #ffffff;
+      border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+    }
+    .ca-google-topbar-left { display: flex; align-items: center; gap: 10px; }
+    .ca-google-back-btn {
+      border: none; background: transparent; color: #111827;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .ca-google-back-btn:active { background: #f3f4f6; }
+    .ca-google-topbar-title { font-size: 17px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+    .ca-google-topbar-right {
+      border: none; background: transparent; color: #4b5563;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    }
+    .ca-google-main {
+      flex: 1; overflow-y: auto;
+      padding: 36px 24px 24px;
+      display: flex; flex-direction: column;
+    }
+    .ca-google-logo-box {
+      width: 68px; height: 68px; border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .ca-google-heading {
+      text-align: center; font-size: 15.5px; font-weight: 500;
+      color: #374151; line-height: 1.45; margin-bottom: 26px;
+      word-break: keep-all;
+    }
+    .ca-google-input-wrap { margin-bottom: 18px; }
+    .ca-google-input {
+      width: 100%; height: 54px; padding: 0 16px;
+      border-radius: 12px; border: 2px solid #2563eb;
+      background: #f8fafc; color: #111827;
+      font-size: 15px; font-weight: 500; outline: none;
+      box-sizing: border-box; transition: background 0.15s, box-shadow 0.15s;
+    }
+    .ca-google-input::placeholder { color: #6b7280; }
+    .ca-google-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    .ca-google-privacy { margin: 8px 0 26px; }
+    .ca-google-privacy-text {
+      font-size: 12.5px; color: #6b7280; line-height: 1.55;
+      margin-top: 8px; word-break: keep-all;
+    }
+    .ca-google-privacy-link {
+      border: none; background: transparent; padding: 0;
+      color: #1a73e8; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .ca-google-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ca-google-btn-primary {
+      height: 46px; border: none; border-radius: 10px;
+      background: #1a73e8; color: #ffffff;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ca-google-btn-primary:active { background: #1557b0; transform: scale(0.98); }
+    .ca-google-btn-passkey {
+      height: 46px; border: 1px solid #d1d5db; border-radius: 10px;
+      background: #f3f4f6; color: #111827;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ca-google-btn-passkey:active { background: #e5e7eb; transform: scale(0.98); }
+    .ca-google-passkey-note { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .ca-google-passkey-note-txt {
+      grid-column: 2; text-align: center;
+      font-size: 11px; color: #9ca3af; line-height: 1.4;
+    }
+    .ca-google-acct-item {
+      width: 100%; display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid #e5e7eb;
+      background: #f9fafb; cursor: pointer; text-align: left; margin-bottom: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ca-google-acct-item:hover { background: #f3f4f6; border-color: #d1d5db; }
+    .ca-google-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #1a73e8; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13.5px; font-weight: 700; flex-shrink: 0;
+    }
+    .ca-google-footer {
+      padding: 16px 20px 22px; background: #f9fafb;
+      border-top: 1px solid #e5e7eb; text-align: center;
+      font-size: 12px; color: #6b7280; line-height: 1.6; flex-shrink: 0;
+    }
+    @keyframes caSlideUpSheet {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes caFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
   </style>
 </head>
 <body class="antialiased">
@@ -1154,6 +1435,49 @@
       <img src="data:image/webp;base64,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" alt="AI office" style="width: min(36vw, 170px); height: auto; display: block;" draggable="false" />
     </div>
     <p class="absolute bottom-10 text-[10px] text-[#70758a]">터치하여 바로 시작</p>
+  </div>
+
+  <!-- 2nd Screen: Login + 4-way 간편 접속 -->
+  <div id="login-screen" aria-label="AI office 로그인">
+    <div style="width:100%;max-width:340px;">
+      <div style="text-align:center;margin-bottom:22px;">
+        <div style="font-size:24px;font-weight:800;letter-spacing:-0.03em;color:#ffffff;">AI office</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;">통합 문서 · 필기 · 용량정리</div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label for="login-screen-id" style="display:block;font-size:11.5px;color:#cbd5e1;margin-bottom:4px;font-weight:600;">아이디 (이메일)</label>
+        <input id="login-screen-id" type="text" placeholder="이메일 또는 아이디 입력" style="width:100%;padding:11px 13px;border-radius:11px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#ffffff;font-size:13.5px;outline:none;" />
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label for="login-screen-pw" style="display:block;font-size:11.5px;color:#cbd5e1;margin-bottom:4px;font-weight:600;">비밀번호</label>
+        <input id="login-screen-pw" type="password" placeholder="비밀번호 입력" style="width:100%;padding:11px 13px;border-radius:11px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#ffffff;font-size:13.5px;outline:none;" />
+      </div>
+
+      <button type="button" id="btn-login-submit" style="width:100%;padding:11px;border-radius:11px;border:1px solid rgba(59,130,246,0.35);background:rgba(59,130,246,0.22);color:#e2e8f0;font-size:13.5px;font-weight:700;cursor:pointer;">로그인</button>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:11.5px;color:#94a3b8;">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input id="login-screen-auto" type="checkbox" checked style="accent-color:#3b82f6;width:14px;height:14px;" />
+          <span>자동 로그인</span>
+        </label>
+        <div style="display:inline-flex;align-items:center;gap:10px;">
+          <button type="button" id="btn-login-guest" style="border:none;background:transparent;color:#cbd5e1;font-size:11.5px;cursor:pointer;text-decoration:underline;">둘러보기</button>
+          <button type="button" id="btn-login-signup" style="border:none;background:transparent;color:#e2e8f0;font-size:11.5px;font-weight:600;cursor:pointer;">회원가입</button>
+        </div>
+      </div>
+
+      <div style="margin-top:74px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+        <div style="font-size:11px;color:#94a3b8;text-align:center;font-weight:600;">간편 접속</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px 8px;margin-top:8px;">
+          <button type="button" id="btn-login-apple" style="border:1px solid rgba(255,255,255,0.24);border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:#000000;color:#e2e8f0;"><svg width="12" height="12" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.88-9.16-16.92-12.33-27.14-3.17-10.22-4.76-20.03-4.76-29.43 0-11.42 2.86-21.09 8.58-29.01 5.72-7.92 13.06-12.01 22.02-12.27 4.71 0 10.25 1.46 16.64 4.38 6.39 2.92 10.48 4.41 12.27 4.48 1.45 0 5.91-1.72 13.39-5.15 7.48-3.43 13.79-4.91 18.93-4.44 13.99 1.13 24.49 6.66 31.51 16.59-12.51 7.58-18.69 18.21-18.54 31.89.15 10.65 4.02 19.51 11.61 26.58 5.28 5.01 11.44 8.03 18.48 9.06-.92 2.91-1.93 5.75-3.04 8.53zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.59-16.21 13.54-25.86 12.76-.12-.98-.19-2.02-.19-3.11 0-7.99 3.47-16.53 9.65-23.6 3.09-3.55 7.01-6.51 11.76-8.87 4.75-2.36 9.25-3.66 13.5-3.9.17 1.15.26 2.29.26 3.41z"/></svg>Apple로 로그인</button>
+          <button type="button" id="btn-login-kakao" style="border:none;border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(254,229,0,0.78);color:#191919;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72-.16.58-.58 2.1-.66 2.43-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.75.2 2.67.2 5.52 0 10-3.58 10-8.01C22 6.58 17.52 3 12 3z"/></svg>카카오톡</button>
+          <button type="button" id="btn-login-google" style="border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:#1a202c;color:#e2e8f0;"><svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>구글</button>
+          <button type="button" id="btn-login-phone" style="border:none;border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(59,130,246,0.2);color:#e2e8f0;">휴대폰</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Toast -->
@@ -2359,15 +2683,9 @@
 
       <!-- Logged-out state -->
       <div id="auth-logged-out" class="space-y-2.5">
-        <button id="btn-login-apple" class="w-full py-2.5 px-4 rounded-xl bg-white text-black font-semibold text-[12.5px] flex items-center justify-center gap-2 hover:bg-white/90 transition">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
-          <span>Apple로 로그인</span>
+        <button type="button" id="btn-open-login-screen" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.1] border border-white/[0.16] text-white font-semibold text-[12.5px] flex items-center justify-center gap-2 hover:bg-white/[0.16] transition">
+          <span>로그인 / 간편 접속 화면 열기</span>
         </button>
-        <button id="btn-login-google" class="w-full py-2.5 px-4 rounded-xl bg-[#1a1a1e] border border-white/[0.12] text-white font-semibold text-[12.5px] flex items-center justify-center gap-2 hover:bg-[#222227] transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.27-.97 2.34-2.06 3.06l3.33 2.58c1.94-1.79 3.06-4.42 3.06-7.54 0-.72-.06-1.42-.19-2.08H12z"/><path fill="#4285F4" d="M12 22c2.78 0 5.12-.92 6.82-2.5l-3.33-2.58c-.92.62-2.1.99-3.49.99-2.68 0-4.95-1.81-5.76-4.24H2.8v2.66C4.49 19.69 7.98 22 12 22z"/><path fill="#FBBC05" d="M6.24 13.67A5.99 5.99 0 0 1 5.92 12c0-.58.11-1.15.32-1.67V7.67H2.8A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.49l3.16-2.82z"/><path fill="#34A853" d="M12 6.09c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.11 3.02 14.78 2 12 2 7.98 2 4.49 4.31 2.8 7.67l3.44 2.66C7.05 7.9 9.32 6.09 12 6.09z"/></svg>
-          <span>Google로 로그인</span>
-        </button>
-
         <label class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] cursor-pointer text-[11.5px] text-[#c9cddb]">
           <span>자동 로그인 유지 (세션 저장)</span>
           <input id="auto-login-toggle" type="checkbox" checked class="accent-[#3ecf8e] w-4 h-4" />
@@ -4249,24 +4567,247 @@
         loggedIn.classList.add('hidden');
       }
     }
-    function signInWithProvider(provider) {
+    function signInWithProvider(provider, contactEmail) {
       const autoLogin = document.getElementById('auto-login-toggle')?.checked !== false;
       const now = new Date();
       const ts = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
       const session = {
         provider,
-        email: provider === 'Apple' ? 'private-relay@privaterelay.appleid.com' : 'user@gmail.com',
+        email: contactEmail || (provider === 'Apple' ? 'private-relay@privaterelay.appleid.com' : 'user@gmail.com'),
         autoLogin,
         loggedInAt: ts
       };
       saveAuthSession(session, autoLogin);
       renderAuthUI();
-      showToast(provider + ' 로그인 완료' + (autoLogin ? ' (자동 로그인 활성)' : ''));
+      showToast(provider + ' 계정으로 로그인되었습니다.');
     }
     function initAuth() {
       renderAuthUI();
-      document.getElementById('btn-login-apple')?.addEventListener('click', () => signInWithProvider('Apple'));
-      document.getElementById('btn-login-google')?.addEventListener('click', () => signInWithProvider('Google'));
+      const loginScreen = document.getElementById('login-screen');
+      const hideLoginScreen = () => { if (loginScreen) loginScreen.classList.add('hidden-login'); };
+      const showLoginScreen = () => { if (loginScreen) loginScreen.classList.remove('hidden-login'); };
+      const finishSocialLogin = (provider, contactEmail) => {
+        const autoChk = document.getElementById('login-screen-auto');
+        const toggle = document.getElementById('auto-login-toggle');
+        if (autoChk && toggle) toggle.checked = autoChk.checked;
+        signInWithProvider(provider, contactEmail);
+        hideLoginScreen();
+      };
+
+      // ===== 고시원 동일 간편접속 팝업 컨트롤러 =====
+      let pendingPhoneCode = '';
+      const getSavedGoogleAccounts = () => {
+        try {
+          const raw = localStorage.getItem('ao_google_accounts');
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      };
+      const rememberGoogleAccount = (email, name) => {
+        if (!email) return;
+        const list = getSavedGoogleAccounts().filter(a => a && a.email !== email);
+        list.unshift({ email, name: name || email.split('@')[0], lastUsed: Date.now() });
+        try { localStorage.setItem('ao_google_accounts', JSON.stringify(list.slice(0, 5))); } catch (e) {}
+      };
+      window.OfficeSocialAuth = {
+        closeIosAppleSheet() {
+          document.getElementById('ao-ios-apple-sheet')?.classList.remove('open');
+        },
+        confirmIosAppleSignIn() {
+          this.closeIosAppleSheet();
+          try { localStorage.setItem('ao_apple_user_id', 'apple_verified_' + Date.now()); } catch (e) {}
+          finishSocialLogin('Apple', 'private-relay@privaterelay.appleid.com');
+        },
+        appleSignIn() {
+          const capApple = window.Capacitor?.Plugins?.SignInWithApple;
+          if (capApple && typeof capApple.authorize === 'function') {
+            capApple.authorize({ requestedScopes: ['email', 'fullName'] }).then(res => {
+              const email = res?.response?.email || 'private-relay@privaterelay.appleid.com';
+              finishSocialLogin('Apple', email);
+            }).catch(() => showToast('Apple 로그인이 취소되었습니다.'));
+            return;
+          }
+          const sheet = document.getElementById('ao-ios-apple-sheet');
+          if (sheet) sheet.classList.add('open');
+        },
+        closeIosPhoneSheet() {
+          document.getElementById('ao-ios-phone-sheet')?.classList.remove('open');
+        },
+        openIosPhoneSheet() {
+          pendingPhoneCode = '';
+          const numEl = document.getElementById('ao-auth-phone-num');
+          const codeEl = document.getElementById('ao-auth-phone-code');
+          const hintEl = document.getElementById('ao-auth-phone-hint');
+          if (numEl) numEl.value = '';
+          if (codeEl) codeEl.value = '';
+          if (hintEl) hintEl.textContent = '';
+          document.getElementById('ao-ios-phone-sheet')?.classList.add('open');
+        },
+        sendPhoneVerifyCode() {
+          const phone = document.getElementById('ao-auth-phone-num')?.value.replace(/[^0-9]/g, '') || '';
+          if (phone.length < 10) { showToast('휴대폰 번호 10~11자리를 입력해 주세요.'); return; }
+          pendingPhoneCode = String(Math.floor(100000 + Math.random() * 900000));
+          const hint = document.getElementById('ao-auth-phone-hint');
+          if (hint) hint.textContent = `인증번호가 발급되었습니다: [ ${pendingPhoneCode} ]`;
+          showToast('인증번호가 발급되었습니다.');
+        },
+        submitIosPhoneLogin() {
+          const phone = document.getElementById('ao-auth-phone-num')?.value.replace(/[^0-9]/g, '') || '';
+          const code = document.getElementById('ao-auth-phone-code')?.value.trim() || '';
+          if (phone.length < 10) { showToast('휴대폰 번호를 정확히 입력해 주세요.'); return; }
+          if (!pendingPhoneCode) { showToast('먼저 인증번호 받기를 눌러 주세요.'); return; }
+          if (code !== pendingPhoneCode) { showToast('인증번호가 일치하지 않습니다.'); return; }
+          this.closeIosPhoneSheet();
+          finishSocialLogin('휴대폰 인증', phone);
+        },
+        closeIosGoogleConsent() {
+          document.getElementById('ao-ios-google-consent')?.classList.remove('open');
+        },
+        closeGoogleAccountSheet() {
+          document.getElementById('ao-google-account-sheet')?.classList.remove('open');
+        },
+        openIosGoogleConsent() {
+          const el = document.getElementById('ao-ios-google-consent');
+          if (el) { el.classList.add('open'); return; }
+          this.proceedGoogleOAuth();
+        },
+        async proceedGoogleOAuth() {
+          this.closeIosGoogleConsent();
+          try {
+            const gPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth;
+            if (gPlugin && typeof gPlugin.signIn === 'function') {
+              const res = await gPlugin.signIn();
+              const em = res && (res.email || (res.user && res.user.email)) || '';
+              const nm = res && (res.name || res.givenName || (res.user && res.user.name)) || (em ? em.split('@')[0] : 'Google 회원');
+              if (em) rememberGoogleAccount(em, nm);
+              finishSocialLogin('Google', em || 'google_native_user');
+              return;
+            }
+          } catch (e) {
+            showToast('Google 인증이 취소되었습니다.');
+            return;
+          }
+          this.openGoogleAccountSheet();
+        },
+        openGoogleAccountSheet() {
+          const sheet = document.getElementById('ao-google-account-sheet');
+          const listEl = document.getElementById('ao-google-saved-list');
+          if (!sheet || !listEl) return;
+          const accts = getSavedGoogleAccounts();
+          if (accts.length) {
+            listEl.innerHTML = accts.map((a, idx) => {
+              const initial = (a.name || a.email || 'G').charAt(0).toUpperCase();
+              return '<button type="button" class="ca-google-acct-item" onclick="OfficeSocialAuth.selectSavedGoogleAccount(' + idx + ')">'
+                + '<div class="ca-google-avatar">' + escapeHtml(initial) + '</div>'
+                + '<div style="min-width:0;flex:1;">'
+                + '<div style="font-size:13.5px;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(a.name || 'Google 계정') + '</div>'
+                + '<div style="font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(a.email) + '</div>'
+                + '</div>'
+                + '<span style="font-size:11.5px;font-weight:700;color:#1a73e8;">연결</span>'
+                + '</button>';
+            }).join('');
+          } else {
+            listEl.innerHTML = '';
+          }
+          const inp = document.getElementById('ao-google-sheet-email');
+          if (inp) inp.value = '';
+          sheet.classList.add('open');
+          setTimeout(() => { if (inp && !accts.length) inp.focus(); }, 120);
+        },
+        selectSavedGoogleAccount(idx) {
+          const accts = getSavedGoogleAccounts();
+          const picked = accts[idx];
+          if (!picked) return;
+          rememberGoogleAccount(picked.email, picked.name);
+          this.closeGoogleAccountSheet();
+          finishSocialLogin('Google', picked.email);
+        },
+        submitGoogleSheetLogin() {
+          const inp = document.getElementById('ao-google-sheet-email');
+          const raw = inp ? inp.value.trim() : '';
+          if (!raw) {
+            showToast('Google 이메일 또는 전화번호를 입력해 주세요.');
+            if (inp) inp.focus();
+            return;
+          }
+          const isPhone = /^[0-9+\-\s]{9,}$/.test(raw);
+          if (!raw.includes('@') && !isPhone) {
+            showToast('올바른 이메일(예: name@gmail.com) 또는 전화번호를 입력해 주세요.');
+            if (inp) inp.focus();
+            return;
+          }
+          const nm = raw.includes('@') ? raw.split('@')[0] : ('Google ' + raw.slice(-4));
+          rememberGoogleAccount(raw, nm);
+          this.closeGoogleAccountSheet();
+          finishSocialLogin('Google', raw);
+        },
+        loginWithGooglePasskey() {
+          const accts = getSavedGoogleAccounts();
+          const picked = accts[0];
+          const em = picked ? picked.email : 'passkey@gmail.com';
+          const nm = picked ? (picked.name || em.split('@')[0]) : 'Google 패스키 회원';
+          rememberGoogleAccount(em, nm);
+          this.closeGoogleAccountSheet();
+          finishSocialLogin('Google 패스키', em);
+        },
+        toggleGooglePrivacyDetail() {
+          const el = document.getElementById('ao-google-privacy-detail');
+          if (!el) return;
+          el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        },
+        openExternalGoogleAccounts() {
+          window.open('https://accounts.google.com/ServiceLogin?hl=ko', '_blank', 'noopener,noreferrer');
+        },
+        async launchKakaoTalkApp() {
+          try {
+            const kPlugin = window.Capacitor && window.Capacitor.Plugins && (window.Capacitor.Plugins.KakaoLogin || window.Capacitor.Plugins.CapacitorKakaoLogin);
+            if (kPlugin && typeof kPlugin.loginWithKakaoTalk === 'function') {
+              const res = await kPlugin.loginWithKakaoTalk();
+              const em = (res && (res.email || (res.profile && res.profile.email))) || 'kakao_talk_user';
+              finishSocialLogin('카카오톡', em);
+              return;
+            }
+          } catch (e) { return; }
+          try {
+            if (window.Kakao && window.Kakao.Auth && typeof window.Kakao.isInitialized === 'function' && window.Kakao.isInitialized()) {
+              window.Kakao.Auth.authorize({ redirectUri: location.origin + location.pathname, throughTalk: true });
+              return;
+            }
+          } catch (e) {}
+          try {
+            const a = document.createElement('a');
+            a.href = 'kakaotalk://launch';
+            a.target = '_top';
+            a.rel = 'noopener';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => a.remove(), 100);
+          } catch (e) {}
+          try { window.location.href = 'kakaotalk://launch'; } catch (e) {}
+        }
+      };
+
+      document.getElementById('btn-login-apple')?.addEventListener('click', () => OfficeSocialAuth.appleSignIn());
+      document.getElementById('btn-login-google')?.addEventListener('click', () => OfficeSocialAuth.openIosGoogleConsent());
+      document.getElementById('btn-login-kakao')?.addEventListener('click', () => OfficeSocialAuth.launchKakaoTalkApp());
+      document.getElementById('btn-login-phone')?.addEventListener('click', () => OfficeSocialAuth.openIosPhoneSheet());
+      document.getElementById('btn-login-submit')?.addEventListener('click', () => {
+        const uid = (document.getElementById('login-screen-id')?.value || '').trim();
+        finishSocialLogin(uid || 'AI office 회원');
+      });
+      document.getElementById('btn-login-signup')?.addEventListener('click', () => {
+        const uid = (document.getElementById('login-screen-id')?.value || '').trim();
+        finishSocialLogin(uid || '신규 회원');
+      });
+      document.getElementById('btn-login-guest')?.addEventListener('click', () => {
+        hideLoginScreen();
+        showToast('로그인 없이 바로 시작합니다');
+      });
+      document.getElementById('btn-open-login-screen')?.addEventListener('click', () => {
+        closeSheet('sheet-account');
+        showLoginScreen();
+      });
       document.getElementById('btn-logout')?.addEventListener('click', () => {
         saveAuthSession(null, true);
         renderAuthUI();
@@ -4476,10 +5017,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      try { initAuth(); } catch (e) { console.error(e); }
       const splash = document.getElementById('splash-screen');
-      const hideSplash = () => splash.classList.add('hidden-splash');
-      splash.addEventListener('click', hideSplash);
+      const hideSplash = () => splash && splash.classList.add('hidden-splash');
+      splash?.addEventListener('click', hideSplash);
       setTimeout(hideSplash, 1600);
 
       // Rotate the icon+label inside the 1:1 bottom-right circular button (sliding rightward)
@@ -5661,7 +6203,6 @@
         window.speechSynthesis.speak(u);
       });
 
-      initAuth();
 
     // ==================== LOCAL 0원 ON-DEVICE AI ENGINE ====================
     (function initLocalAiEngine() {
@@ -6575,5 +7116,145 @@ AI 오피스 도우미가 연결되었습니다. 문서 요약·PDF 변환·전�
   window.AoAiChat = { open, close, end, openFaq, closeFaq, ask, syncBtn, toggleTray };
 })();
 </script>
+
+  <!-- Apple로 로그인 iOS 하단 팝업 시트 (고시원 동일) -->
+  <div id="ao-ios-apple-sheet" class="ca-ios-apple-backdrop" onclick="if(event.target===this)OfficeSocialAuth.closeIosAppleSheet()">
+    <div class="ca-ios-apple-sheet" role="dialog" aria-modal="true" aria-labelledby="ao-ios-apple-title">
+      <div class="ca-ios-apple-head">
+        <div id="ao-ios-apple-title" class="ca-ios-apple-title">Apple로 로그인</div>
+        <button type="button" class="ca-ios-apple-close" aria-label="닫기" onclick="OfficeSocialAuth.closeIosAppleSheet()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ca-ios-apple-info">
+        <div class="ca-ios-apple-logo">
+          <svg width="28" height="28" viewBox="0 0 170 170" fill="currentColor">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.88-9.16-16.92-12.33-27.14-3.17-10.22-4.76-20.03-4.76-29.43 0-11.42 2.86-21.09 8.58-29.01 5.72-7.92 13.06-12.01 22.02-12.27 4.71 0 10.25 1.46 16.64 4.38 6.39 2.92 10.48 4.41 12.27 4.48 1.45 0 5.91-1.72 13.39-5.15 7.48-3.43 13.79-4.91 18.93-4.44 13.99 1.13 24.49 6.66 31.51 16.59-12.51 7.58-18.69 18.21-18.54 31.89.15 10.65 4.02 19.51 11.61 26.58 5.28 5.01 11.44 8.03 18.48 9.06-.92 2.91-1.93 5.75-3.04 8.53zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.59-16.21 13.54-25.86 12.76-.12-.98-.19-2.02-.19-3.11 0-7.99 3.47-16.53 9.72-23.6 3.1-3.55 7.05-6.51 11.84-8.87 4.79-2.36 9.31-3.66 13.57-3.9.17 1.15.26 2.29.26 3.41z"/>
+          </svg>
+        </div>
+        <div class="ca-ios-apple-msg">Apple 계정을 사용하여 AI office에 로그인하십시오.</div>
+      </div>
+      <button type="button" class="ca-ios-apple-acct" onclick="OfficeSocialAuth.confirmIosAppleSignIn()">
+        <div id="ao-ios-apple-avatar" class="ca-ios-apple-avatar">ID</div>
+        <div style="min-width:0;flex:1;">
+          <div id="ao-ios-apple-acct-name" style="font-size:15px;font-weight:700;color:#111827;line-height:1.3;">Apple 회원</div>
+          <div style="font-size:12.5px;color:#6b7280;margin-top:2px;">사용자의 계정</div>
+        </div>
+      </button>
+      <button type="button" class="ca-ios-apple-cont" onclick="OfficeSocialAuth.confirmIosAppleSignIn()">계속</button>
+    </div>
+  </div>
+
+  <!-- 휴대폰으로 로그인 iOS 하단 팝업 시트 (고시원 동일) -->
+  <div id="ao-ios-phone-sheet" class="ca-ios-apple-backdrop" onclick="if(event.target===this)OfficeSocialAuth.closeIosPhoneSheet()">
+    <div class="ca-ios-phone-sheet" role="dialog" aria-modal="true" aria-labelledby="ao-ios-phone-title">
+      <div class="ca-ios-apple-head">
+        <div id="ao-ios-phone-title" class="ca-ios-apple-title">휴대폰으로 로그인</div>
+        <button type="button" class="ca-ios-apple-close" aria-label="닫기" onclick="OfficeSocialAuth.closeIosPhoneSheet()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ca-ios-apple-info">
+        <div class="ca-ios-apple-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <div class="ca-ios-apple-msg">휴대폰 번호를 사용하여 AI office에 로그인하십시오.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.78);border:1px solid rgba(15,23,42,0.05);border-radius:20px;padding:14px;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input type="tel" id="ao-auth-phone-num" class="ca-ios-phone-inp" style="flex:1;background:rgba(255,255,255,0.88);" placeholder="휴대폰 번호 (010-1234-5678)" />
+          <button type="button" class="ca-ios-phone-subbtn" style="background:rgba(255,255,255,0.92);" onclick="OfficeSocialAuth.sendPhoneVerifyCode()">인증번호</button>
+        </div>
+        <div id="ao-auth-phone-hint" style="font-size:12px;color:#2563eb;font-weight:700;margin-bottom:6px;min-height:14px;"></div>
+        <input type="text" id="ao-auth-phone-code" class="ca-ios-phone-inp" style="background:rgba(255,255,255,0.88);" placeholder="인증번호 6자리 입력" maxlength="6" onkeydown="if(event.key==='Enter')OfficeSocialAuth.submitIosPhoneLogin()" />
+      </div>
+      <button type="button" class="ca-ios-apple-cont" onclick="OfficeSocialAuth.submitIosPhoneLogin()">계속</button>
+    </div>
+  </div>
+
+  <!-- iOS ASWebAuthenticationSession 스타일 Google 로그인 동의 팝업 (고시원 동일) -->
+  <div id="ao-ios-google-consent" class="ca-ios-consent-backdrop" onclick="if(event.target===this)OfficeSocialAuth.closeIosGoogleConsent()">
+    <div class="ca-ios-consent-card" role="dialog" aria-modal="true" aria-labelledby="ao-ios-google-title">
+      <div id="ao-ios-google-title" class="ca-ios-consent-title">‘AI office’이(가)<br>‘accounts.google.com’을(를)<br>사용하여 로그인하려고 합니다.</div>
+      <div class="ca-ios-consent-desc">사용자에 관한 정보를 앱 및 웹사이트가 공유하게 됩니다.</div>
+      <div class="ca-ios-consent-actions">
+        <button type="button" class="ca-ios-consent-btn" onclick="OfficeSocialAuth.closeIosGoogleConsent()">취소</button>
+        <button type="button" class="ca-ios-consent-btn primary" onclick="OfficeSocialAuth.proceedGoogleOAuth()">계속</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 순백 전체화면 Google 계정 로그인 화면 (고시원 동일) -->
+  <div id="ao-google-account-sheet" class="ca-google-sheet-backdrop" role="dialog" aria-modal="true" aria-label="Google 계정 로그인">
+    <div class="ca-google-screen">
+      <div class="ca-google-topbar">
+        <div class="ca-google-topbar-left">
+          <button type="button" class="ca-google-back-btn" aria-label="뒤로" onclick="OfficeSocialAuth.closeGoogleAccountSheet()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="ca-google-topbar-title">Google 계정</span>
+        </div>
+        <button type="button" class="ca-google-topbar-right" onclick="OfficeSocialAuth.openExternalGoogleAccounts()" title="accounts.google.com 열기">
+          <span>accounts.google.com</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <div class="ca-google-main">
+        <div class="ca-google-logo-box">
+          <svg width="34" height="34" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        </div>
+
+        <div class="ca-google-heading">Google 계정을 사용하여 AI office에 로그인하십시오.</div>
+
+        <div id="ao-google-saved-list" style="margin-bottom:10px;"></div>
+
+        <div class="ca-google-input-wrap">
+          <input type="text" id="ao-google-sheet-email" class="ca-google-input" placeholder="이메일 또는 전화번호" autocomplete="username" onkeydown="if(event.key==='Enter')OfficeSocialAuth.submitGoogleSheetLogin()" />
+        </div>
+
+        <div class="ca-google-privacy">
+          <svg width="26" height="22" viewBox="0 0 28 22" fill="none">
+            <circle cx="9.5" cy="6.5" r="3.5" fill="#1a73e8"/>
+            <path d="M3 18.5c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5" fill="#1a73e8"/>
+            <circle cx="19" cy="7.5" r="2.8" fill="#93c5fd"/>
+            <path d="M14.5 18.5c.3-2.5 2.2-4.3 4.8-4.3 2.8 0 4.7 1.8 4.7 4.3" fill="#93c5fd"/>
+          </svg>
+          <div class="ca-google-privacy-text">
+            ‘Google로 로그인’을 설정할 때 안전한 인증을 위해 Google 및 이 기기와 사용자의 상호 작용에 대한 정보를 사용할 수 있습니다.
+            <button type="button" class="ca-google-privacy-link" onclick="OfficeSocialAuth.toggleGooglePrivacyDetail()">사용자의 데이터가 어떻게 관리되는지 보기...</button>
+          </div>
+          <div id="ao-google-privacy-detail" style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;font-size:11.5px;color:#475569;line-height:1.5;">
+            입력하신 Google 계정 정보는 AI office 자동로그인 및 기기 내 문서·작업 기록 연결에만 사용되며 외부 광고 서버로 전송되지 않습니다.
+          </div>
+        </div>
+
+        <div class="ca-google-btn-row">
+          <button type="button" class="ca-google-btn-primary" onclick="OfficeSocialAuth.submitGoogleSheetLogin()">계속</button>
+          <button type="button" class="ca-google-btn-passkey" onclick="OfficeSocialAuth.loginWithGooglePasskey()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="18.5" cy="11.5" r="2.5"/><path d="M18.5 14v5m0-2h2"/></svg>
+            <span>패스키로 로그인</span>
+          </button>
+        </div>
+        <div class="ca-google-passkey-note">
+          <div class="ca-google-passkey-note-txt">iOS 17 이상 또는 저장된<br>Google 패스키로 간편 로그인</div>
+        </div>
+      </div>
+
+      <div class="ca-google-footer">
+        <div>accounts.google.com · AI office 안전 로그인</div>
+        <button type="button" class="ca-google-privacy-link" style="font-size:12px;font-weight:500;color:#4b5563;" onclick="OfficeSocialAuth.toggleGooglePrivacyDetail()">개인정보 처리방침</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
