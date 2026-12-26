@@ -1425,7 +1425,70 @@
     }
     @keyframes caFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  </style>
+  
+    /* ===== Unified Base Settings Full-Screen Pages (내정보 · 구독관리 · FAQ · 관리방 · 기기 가입제한) ===== */
+    #ao-base-page {
+      position: fixed; inset: 0; z-index: 9500; background: #0f1117; color: #f1f5f9;
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    #ao-base-page.open { display: flex; }
+    .ao-bp-header {
+      flex-shrink: 0; height: 54px; padding: 0 14px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: #141720;
+    }
+    .ao-bp-body { flex: 1; overflow-y: auto; padding: 16px 14px 40px; max-width: 680px; width: 100%; margin: 0 auto; }
+    .ao-bp-card {
+      background: #181c26; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
+    }
+    .ao-flat-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 10px; border: none; background: transparent; border-radius: 10px;
+      color: #f1f5f9; font-size: 13.5px; font-weight: 500; cursor: pointer;
+      transition: background 0.14s ease; text-align: left;
+    }
+    .ao-flat-row:hover, .ao-flat-row:active { background: rgba(229, 231, 235, 0.14); }
+    .ao-flat-row.danger { color: #fca5a5; }
+    .ao-flat-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 2px 6px; }
+    .ao-faq-cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
+    .ao-faq-cat-tab {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #ffffff; color: #6b7280; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .ao-faq-cat-tab.active { background: #e5e7eb; color: #111827; border-color: #cbd5e1; font-weight: 600; }
+    .ao-faq-item { background: #f3f4f6; border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+    .ao-faq-item summary {
+      list-style: none; padding: 13px 14px; cursor: pointer; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13px; font-weight: 500; color: #111827; line-height: 1.45;
+    }
+    .ao-faq-item summary::-webkit-details-marker { display: none; }
+    .ao-faq-item[open] summary .ao-faq-chev { transform: rotate(180deg); }
+    .ao-faq-chev { transition: transform 0.18s ease; flex-shrink: 0; color: #6b7280; }
+    .ao-faq-ans { padding: 10px 14px 13px; font-size: 12.4px; color: #374151; line-height: 1.6; border-top: 1px solid #e5e7eb; }
+    .ao-ios-alert-backdrop {
+      position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.5);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .ao-ios-alert-backdrop.open { display: flex; }
+    .ao-ios-alert-box {
+      width: 274px; max-width: 100%; border-radius: 14px; overflow: hidden;
+      background: rgba(248, 248, 250, 0.92);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+      text-align: center; color: #111827;
+    }
+    .ao-ios-alert-msg { padding: 20px 18px 18px; font-size: 14px; font-weight: 500; line-height: 1.48; color: #111827; word-break: keep-all; }
+    .ao-ios-alert-btn {
+      width: 100%; border: none; border-top: 1px solid rgba(60, 60, 67, 0.22);
+      background: transparent; padding: 12px 16px; font-size: 16px; font-weight: 600;
+      color: #007aff; cursor: pointer;
+    }
+    .ao-ios-alert-btn:active { background: rgba(0, 0, 0, 0.06); }
+
+</style>
 </head>
 <body class="antialiased">
 
@@ -2069,8 +2132,8 @@
             </span>
           </button>
           <div id="drawer-sub-account" class="drawer-sublist hidden">
-            <button type="button" data-sheet-act="open-account" class="drawer-sub-btn"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>계정 · 로그인 관리</span></button>
-            <button type="button" data-sheet-act="open-pricing" class="drawer-sub-btn"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>투명 요금 안내</span></button>
+            <button type="button" data-sheet-act="open-profile" class="drawer-sub-btn"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>내정보 (로그인·가입·탈퇴)</span></button>
+            <button type="button" data-sheet-act="open-subscription" class="drawer-sub-btn"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i><span>구독관리 (인앱결제·환불)</span></button>
             <button type="button" data-sheet-act="open-privacy" class="drawer-sub-btn"><i data-lucide="lock" class="w-3.5 h-3.5"></i><span>개인정보처리방침</span></button>
           </div>
         </div>
@@ -2078,9 +2141,21 @@
         <div class="my-2 border-t border-white/[0.06]"></div>
 
         <div>
-          <button type="button" onclick="document.getElementById('sheet-menu')?.classList.remove('open'); window.AoAiChat && window.AoAiChat.openFaq()" class="drawer-row">
+          <button type="button" data-sheet-act="open-profile" class="drawer-row">
+            <span class="flex items-center gap-3"><i data-lucide="user" class="w-[18px] h-[18px] shrink-0"></i><span>내정보</span></span>
+            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9e9ea4]">계정·탈퇴</span>
+          </button>
+          <button type="button" data-sheet-act="open-subscription" class="drawer-row">
+            <span class="flex items-center gap-3"><i data-lucide="credit-card" class="w-[18px] h-[18px] shrink-0"></i><span>구독관리</span></span>
+            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9e9ea4]">요금·복원</span>
+          </button>
+          <button type="button" data-sheet-act="open-faq-page" class="drawer-row">
             <span class="flex items-center gap-3"><i data-lucide="help-circle" class="w-[18px] h-[18px] shrink-0"></i><span>FAQ</span></span>
-            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9e9ea4]">자주묻는 질문</span>
+            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9e9ea4]">1:1·질문</span>
+          </button>
+          <button type="button" id="drawer-btn-admin" data-sheet-act="open-admin-page" class="drawer-row" style="display:none;">
+            <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-[18px] h-[18px] shrink-0"></i><span>관리방</span></span>
+            <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9e9ea4]">회원요청·회신</span>
           </button>
           <button type="button" onclick="document.getElementById('sheet-menu')?.classList.remove('open'); window.AoAiChat && window.AoAiChat.open()" class="drawer-row">
             <span class="flex items-center gap-3"><i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0 text-[#38bdf8]"></i><span>AI 오피스 도우미</span></span>
@@ -4546,6 +4621,7 @@
     }
     function renderAuthUI() {
       const s = getAuthSession();
+      if (window.AoBaseSettings && window.AoBaseSettings.syncAdminMenu) window.AoBaseSettings.syncAdminMenu();
       const badge = document.getElementById('menu-account-badge');
       const loggedOut = document.getElementById('auth-logged-out');
       const loggedIn = document.getElementById('auth-logged-in');
@@ -4798,6 +4874,13 @@
       });
       document.getElementById('btn-login-signup')?.addEventListener('click', () => {
         const uid = (document.getElementById('login-screen-id')?.value || '').trim();
+        if (window.AoBaseSettings && uid.toLowerCase() !== 'admin' && window.AoBaseSettings.hasDeviceAccount()) {
+          window.AoBaseSettings.showDeviceBlock();
+          return;
+        }
+        if (window.AoBaseSettings && uid.toLowerCase() !== 'admin') {
+          window.AoBaseSettings.markDeviceAccount(uid || '신규 회원');
+        }
         finishSocialLogin(uid || '신규 회원');
       });
       document.getElementById('btn-login-guest')?.addEventListener('click', () => {
@@ -5663,8 +5746,10 @@
           if (bi) bi.click();
         }
         else if (a === 'open-analysis') openSheet('sheet-analysis');
-        else if (a === 'open-pricing') openSheet('sheet-pricing');
-        else if (a === 'open-account') { renderAuthUI(); openSheet('sheet-account'); }
+        else if (a === 'open-pricing' || a === 'open-subscription') { window.AoBaseSettings && window.AoBaseSettings.open('subscription'); }
+        else if (a === 'open-account' || a === 'open-profile') { window.AoBaseSettings && window.AoBaseSettings.open('profile'); }
+        else if (a === 'open-faq-page') { window.AoBaseSettings && window.AoBaseSettings.open('faq'); }
+        else if (a === 'open-admin-page') { window.AoBaseSettings && window.AoBaseSettings.open('admin'); }
         else if (a === 'open-privacy') openSheet('sheet-privacy');
       }));
 
@@ -7255,6 +7340,512 @@ AI 오피스 도우미가 연결되었습니다. 문서 요약·PDF 변환·전�
       </div>
     </div>
   </div>
+
+
+  <!-- Full-Screen Base Settings Overlay (내정보 · 구독관리 · FAQ · 관리방) -->
+  <div id="ao-base-page" aria-hidden="true">
+    <div class="ao-bp-header">
+      <button type="button" id="ao-bp-back" style="display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:#e2e8f0;font-size:13.5px;font-weight:500;cursor:pointer;padding:6px 4px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>뒤로</span>
+      </button>
+      <div id="ao-bp-title" style="font-size:15px;font-weight:600;color:#ffffff;">내정보</div>
+      <div style="width:52px;"></div>
+    </div>
+    <div id="ao-bp-body" class="ao-bp-body"></div>
+  </div>
+
+  <!-- AliExpress-Style iOS Frosted-Glass Device Registration Block Alert -->
+  <div id="ao-ios-device-block" class="ao-ios-alert-backdrop" role="alertdialog" aria-modal="true">
+    <div class="ao-ios-alert-box">
+      <div class="ao-ios-alert-msg">죄송합니다, 당신은 이 장치에 더 이상 계정을 등록 할 수 없습니다.</div>
+      <button type="button" id="ao-ios-device-block-ok" class="ao-ios-alert-btn">오케이</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const AO_GUARD_KEY = 'aoDeviceGuard_v1';
+    const AO_SUPPORT_KEY = 'aoSupportState_v1';
+    const AO_PREFIXES = ['[1:1질문]', '[이용권·초대]', '[환불요청]', '[불만·신고]', '[기타요청]'];
+    let aoGuardMem = false;
+    let aoFaqCat = '문서·PDF';
+    let aoAdminFilter = '전체';
+
+    const escHtml = (s) => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    const toast = (msg) => {
+      if (typeof showToast === 'function') { showToast(msg); return; }
+      alert(msg);
+    };
+
+    function readGuardLS() {
+      try {
+        const raw = localStorage.getItem(AO_GUARD_KEY);
+        return !!(raw && JSON.parse(raw).registered);
+      } catch (e) { return false; }
+    }
+    function syncGuardIDB(markNow, accountId) {
+      try {
+        if (!window.indexedDB) return;
+        const req = indexedDB.open('AoDeviceGuardDB', 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains('guard')) db.createObjectStore('guard');
+        };
+        req.onsuccess = (ev) => {
+          const db = ev.target.result;
+          if (markNow) {
+            const tx = db.transaction('guard', 'readwrite');
+            tx.objectStore('guard').put({ registered: true, at: new Date().toISOString(), id: accountId || '' }, 'device');
+          } else {
+            const tx = db.transaction('guard', 'readonly');
+            const g = tx.objectStore('guard').get('device');
+            g.onsuccess = () => {
+              if (g.result && g.result.registered) {
+                aoGuardMem = true;
+                try {
+                  if (!localStorage.getItem(AO_GUARD_KEY)) localStorage.setItem(AO_GUARD_KEY, JSON.stringify(g.result));
+                } catch (e) {}
+              }
+            };
+          }
+        };
+      } catch (e) {}
+    }
+    function hasDeviceAccount() { return aoGuardMem || readGuardLS(); }
+    function markDeviceAccount(id) {
+      aoGuardMem = true;
+      try { localStorage.setItem(AO_GUARD_KEY, JSON.stringify({ registered: true, at: new Date().toISOString(), id: id || '' })); } catch (e) {}
+      syncGuardIDB(true, id);
+    }
+    function showDeviceBlock() {
+      document.getElementById('ao-ios-device-block')?.classList.add('open');
+    }
+    document.getElementById('ao-ios-device-block-ok')?.addEventListener('click', () => {
+      document.getElementById('ao-ios-device-block')?.classList.remove('open');
+    });
+    syncGuardIDB(false);
+
+    function loadSupport() {
+      try {
+        const raw = localStorage.getItem(AO_SUPPORT_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
+          subscription: parsed.subscription || { plan: 'free', label: '무료 기본 이용 중', updatedAt: '' }
+        };
+      } catch (e) {
+        return { inquiries: [], subscription: { plan: 'free', label: '무료 기본 이용 중', updatedAt: '' } };
+      }
+    }
+    function saveSupport(data) {
+      try { localStorage.setItem(AO_SUPPORT_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+    function getSessionSafe() {
+      try {
+        if (typeof getAuthSession === 'function') return getAuthSession();
+        const raw = localStorage.getItem('ai_office_auth_session_v1') || sessionStorage.getItem('ai_office_auth_session_v1');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {}
+      return null;
+    }
+
+    const AO_FAQ_DATA = {
+      '문서·PDF': [
+        { q: 'PDF, HWPX, 오피스 문서를 열 때 외부 서버로 업로드되나요?', a: '아니요. AI office는 100% 기기 내부(온디바이스)에서 문서를 처리하며 외부 서버나 유료 AI API로 파일을 전송하지 않습니다.' },
+        { q: 'PDF 병합·스캔·서명 기능은 무료로 사용할 수 있나요?', a: '기본 문서 열람·필기·정리 도구는 광고 없이 이용 가능하며, 고급 일괄 변환 및 프로 기능은 구독관리 요금제로 확장할 수 있습니다.' }
+      ],
+      '변환·스캔': [
+        { q: 'HWP/HWPX 문서를 PDF나 텍스트로 변환할 수 있나요?', a: '좌측 메뉴의 [한글 · HWP] 및 [문서 변환] 스튜디오에서 기기 내부 변환 엔진으로 빠르게 변환·저장할 수 있습니다.' },
+        { q: '스마트폰 카메라 스캔 및 용량정리 기능은 어디에 있나요?', a: '좌측 메뉴의 [PDF 스캔]과 [용량정리] 메뉴에서 중복 사진 정리, 대용량 영상 점검, 문서 스캔을 바로 실행할 수 있습니다.' }
+      ],
+      '구독': [
+        { q: '구독 요금제 구성과 가격은 어떻게 되나요?', a: '30일 단기 패스 ₩4,300(비갱신 1회 결제), 월간 구독 ₩3,200, 연간 구독 ₩30,700(20% 할인, 월 약 2,558원)으로 제공됩니다.' },
+        { q: '구독 해지나 환불은 어떻게 신청하나요?', a: 'Apple App Store 또는 Google Play 구독 설정에서 언제든 해지 가능하며, 환불 안내가 필요하시면 위 1:1 질문에서 [환불요청] 말머리로 남겨주세요.' }
+      ],
+      '계정': [
+        { q: '회원가입 시 기기 제한 팝업이 뜨는 이유가 무엇인가요?', a: '부정 중복 가입 방지를 위해 1기기당 무료 신규 계정 등록은 1회로 제한됩니다. 기존 계정으로 로그인하시거나 [1:1질문]으로 문의해 주세요.' },
+        { q: '로그아웃과 회원탈퇴는 어디서 진행하나요?', a: '좌측 메뉴의 [내정보] 화면에서 로그인·로그아웃·회원가입·회원탈퇴를 간편하게 이용하실 수 있습니다.' }
+      ],
+      '보안·백업': [
+        { q: '문서와 메모를 다른 기기로 옮기려면 어떻게 백업하나요?', a: '좌측 메뉴의 [도구 · 백업 > 데이터 백업 (JSON)]으로 저장한 뒤 새 기기에서 [백업 복원]을 선택하면 즉시 복구됩니다.' },
+        { q: '우측 하단 파란 AI 상담창은 추가 요금이 발생하나요?', a: '아니요. 비용 0원 로컬 온디바이스 AI 도우미로 별도 API 과금이나 개인정보 외부 전송 없이 이용하실 수 있습니다.' }
+      ]
+    };
+
+    const pageEl = document.getElementById('ao-base-page');
+    const titleEl = document.getElementById('ao-bp-title');
+    const bodyEl = document.getElementById('ao-bp-body');
+    const chevLight = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#94a3b8;"><polyline points="9 18 15 12 9 6"/></svg>';
+    const chevDark = '<svg class="ao-faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+    function closePage() {
+      if (pageEl) { pageEl.classList.remove('open'); pageEl.setAttribute('aria-hidden', 'true'); }
+    }
+    document.getElementById('ao-bp-back')?.addEventListener('click', closePage);
+
+    function renderProfile() {
+      titleEl.textContent = '내정보';
+      const sess = getSessionSafe();
+      const isLoggedIn = !!(sess && (sess.email || sess.name || sess.provider));
+      const label = isLoggedIn ? (sess.email || sess.name || '로그인 회원') : '미로그인 (게스트 이용 중)';
+      const provider = isLoggedIn ? (sess.provider || 'AI office 계정') : '계정 미연결';
+
+      bodyEl.innerHTML = `
+        <div class="ao-bp-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:#e2e8f0;flex-shrink:0;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:15px;font-weight:600;color:#ffffff;">${escHtml(label)}</div>
+              <div style="font-size:12px;color:#94a3b8;margin-top:2px;">${escHtml(provider)}</div>
+            </div>
+            <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(229,231,235,0.16);color:#f1f5f9;">${isLoggedIn ? '로그인됨' : '미로그인'}</span>
+          </div>
+        </div>
+
+        <div class="ao-bp-card" style="padding:8px 10px;">
+          <button type="button" class="ao-flat-row" id="ao-prof-login">
+            <span>${isLoggedIn ? '로그아웃' : '로그인'}</span>
+            ${chevLight}
+          </button>
+          <div class="ao-flat-divider"></div>
+          <button type="button" class="ao-flat-row" id="ao-prof-signup">
+            <span>회원가입</span>
+            ${chevLight}
+          </button>
+          <div class="ao-flat-divider"></div>
+          <button type="button" class="ao-flat-row danger" id="ao-prof-withdraw">
+            <span>회원탈퇴</span>
+            ${chevLight}
+          </button>
+        </div>
+
+        <div style="font-size:11.5px;color:#94a3b8;line-height:1.6;padding:4px 4px 0;">
+          부정 중복 가입 방지를 위해 1기기당 무료 신규 계정 등록은 1회로 제한되며, 로그아웃 또는 회원탈퇴 후에도 기기 등록 이력은 안전하게 유지됩니다.
+        </div>
+      `;
+
+      document.getElementById('ao-prof-login').onclick = () => {
+        if (isLoggedIn) {
+          if (typeof saveAuthSession === 'function') saveAuthSession(null, true);
+          if (typeof renderAuthUI === 'function') renderAuthUI();
+          renderProfile();
+          toast('로그아웃되었습니다.');
+        } else {
+          closePage();
+          if (typeof showLoginScreen === 'function') showLoginScreen();
+        }
+      };
+      document.getElementById('ao-prof-signup').onclick = () => {
+        if (hasDeviceAccount()) {
+          showDeviceBlock();
+          return;
+        }
+        closePage();
+        if (typeof showLoginScreen === 'function') showLoginScreen();
+        toast('아이디와 비밀번호를 입력한 뒤 회원가입을 눌러주세요.');
+      };
+      document.getElementById('ao-prof-withdraw').onclick = () => {
+        if (!confirm('정말 회원탈퇴 하시겠습니까?\n계정 정보와 자동 로그인 세션이 영구 삭제되며, 동일 기기에서의 중복 신규 가입은 제한됩니다.')) return;
+        if (typeof saveAuthSession === 'function') saveAuthSession(null, true);
+        if (typeof renderAuthUI === 'function') renderAuthUI();
+        renderProfile();
+        toast('회원탈퇴가 완료되었습니다.');
+      };
+    }
+
+    function renderSubscription() {
+      titleEl.textContent = '구독관리';
+      const sup = loadSupport();
+      const curPlan = sup.subscription.plan || 'free';
+      const plans = [
+        { id: 'pass30', name: '30일 단기 패스', badge: '비갱신 1회 결제', price: '₩4,300', sub: '30일 이용 · 자동 갱신 없음' },
+        { id: 'monthly', name: '월간 구독', badge: '자동 갱신', price: '₩3,200 / 월', sub: '매월 자동 결제 · 언제든 해지 가능' },
+        { id: 'annual', name: '연간 구독', badge: '20%↓ 추천', price: '₩30,700 / 년', sub: '월 약 2,558원 · 12개월 통합 이용' }
+      ];
+
+      bodyEl.innerHTML = `
+        <div class="ao-bp-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <div style="font-size:15px;font-weight:600;color:#ffffff;">구독관리</div>
+            <span style="font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e5e7eb;color:#111827;">${escHtml(sup.subscription.label || '무료 기본 이용 중')}</span>
+          </div>
+          <div style="font-size:12.2px;color:#94a3b8;margin-bottom:14px;">Apple App Store · Google Play 공식 인앱결제 기준 요금제입니다.</div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            ${plans.map(p => {
+              const active = curPlan === p.id;
+              return `
+                <div style="padding:14px;border-radius:12px;border:1.5px solid ${active ? '#94a3b8' : 'rgba(255,255,255,0.1)'};background:${active ? 'rgba(229,231,235,0.12)' : 'rgba(255,255,255,0.03)'};display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-size:13.5px;font-weight:600;color:#ffffff;">${p.name}</span>
+                      <span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:#e5e7eb;color:#111827;font-weight:500;">${p.badge}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">${p.sub}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-size:14px;font-weight:700;color:#ffffff;">${p.price}</div>
+                    <button type="button" data-ao-buy-plan="${p.id}" data-ao-buy-label="${p.name}" style="margin-top:5px;padding:5px 11px;border-radius:8px;border:1px solid #d1d5db;background:${active ? '#e5e7eb' : '#ffffff'};color:#111827;font-size:11.5px;font-weight:600;cursor:pointer;">${active ? '이용 중' : '선택'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <button type="button" id="ao-btn-restore-iap" style="margin-top:12px;width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#f1f5f9;font-size:12.5px;font-weight:500;cursor:pointer;">이전 구매 복원하기 (Restore Purchases)</button>
+
+          <div style="display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:11.8px;">
+            <button type="button" id="ao-btn-eula" style="border:none;background:transparent;color:#cbd5e1;text-decoration:underline;cursor:pointer;">이용약관 (EULA)</button>
+            <span style="color:#475569;">|</span>
+            <button type="button" id="ao-btn-privacy-info" style="border:none;background:transparent;color:#cbd5e1;text-decoration:underline;cursor:pointer;">개인정보처리방침</button>
+          </div>
+        </div>
+
+        <div class="ao-bp-card" style="background:rgba(255,255,255,0.03);">
+          <div style="font-size:13px;font-weight:600;color:#f1f5f9;margin-bottom:8px;">결제 안내 및 환불규정 · 이용정책</div>
+          <ul style="margin:0;padding-left:16px;font-size:11.8px;color:#cbd5e1;line-height:1.65;display:flex;flex-direction:column;gap:4px;">
+            <li>모든 유료 결제는 Apple ID 또는 Google Play 계정을 통한 인앱결제로 안전하게 청구됩니다.</li>
+            <li>월간(₩3,200) 및 연간(₩30,700) 구독은 기간 만료 최소 24시간 전에 해지하지 않으면 동일 조건으로 자동 갱신됩니다.</li>
+            <li>30일 단기 패스(₩4,300)는 1회성 비갱신 상품으로, 만료 시 자동 결제되지 않습니다.</li>
+            <li>구독 해지 및 환불은 Apple App Store [설정 &gt; Apple 계정 &gt; 구독] 또는 Google Play [결제 및 정기 결제]에서 직접 관리할 수 있으며, 환불 요청 시 FAQ의 1:1 질문([환불요청])으로도 안내받으실 수 있습니다.</li>
+          </ul>
+        </div>
+      `;
+
+      bodyEl.querySelectorAll('[data-ao-buy-plan]').forEach(btn => {
+        btn.onclick = () => {
+          const data = loadSupport();
+          data.subscription = { plan: btn.dataset.aoBuyPlan, label: btn.dataset.aoBuyLabel + ' 이용 중', updatedAt: new Date().toISOString() };
+          saveSupport(data);
+          renderSubscription();
+          toast(btn.dataset.aoBuyLabel + ' 선택이 반영되었습니다. (스토어 출시 빌드에서 실제 인앱결제 창이 호출됩니다)');
+        };
+      });
+      document.getElementById('ao-btn-restore-iap').onclick = () => {
+        const data = loadSupport();
+        toast('이전 구매 내역을 확인했습니다. 현재 상태: ' + (data.subscription.label || '무료 기본 이용 중'));
+      };
+      document.getElementById('ao-btn-eula').onclick = () => {
+        alert('[이용약관 (EULA)]\n\n1. AI office는 30일 단기 패스(₩4,300, 비갱신), 월간 구독(₩3,200/월), 연간 구독(₩30,700/년, 20% 할인) 요금제를 제공합니다.\n2. 자동 갱신 구독은 만료 24시간 전까지 스토어 설정에서 해지할 수 있습니다.\n3. 모든 문서·필기 데이터는 기기 내부에서만 처리됩니다.');
+      };
+      document.getElementById('ao-btn-privacy-info').onclick = () => {
+        closePage();
+        if (typeof openSheet === 'function') openSheet('sheet-privacy');
+      };
+    }
+
+    function renderFaq() {
+      titleEl.textContent = 'FAQ';
+      const sup = loadSupport();
+      const cats = Object.keys(AO_FAQ_DATA);
+      if (!AO_FAQ_DATA[aoFaqCat]) aoFaqCat = cats[0];
+      const myItems = sup.inquiries.slice().reverse();
+
+      bodyEl.innerHTML = `
+        <div class="ao-bp-card">
+          <div style="font-size:15px;font-weight:600;color:#ffffff;margin-bottom:4px;">1:1 질문</div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">말머리를 선택해 남겨주시면 관리방에 자동 연동되어 회신을 드립니다.</div>
+
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <select id="ao-inq-prefix" style="width:132px;flex-shrink:0;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#0f1117;color:#f1f5f9;font-size:12.5px;outline:none;">
+              ${AO_PREFIXES.map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join('')}
+            </select>
+            <input id="ao-inq-title" type="text" placeholder="제목을 입력해 주세요" style="flex:1;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#0f1117;color:#f1f5f9;font-size:13px;outline:none;" />
+          </div>
+          <textarea id="ao-inq-body" placeholder="문의하실 내용(환불요청, 이용권, 기능 문의, 불편사항 등)을 자세히 적어 주세요." style="width:100%;min-height:228px;resize:vertical;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#0f1117;color:#f1f5f9;font-size:13px;line-height:1.6;outline:none;"></textarea>
+          <button type="button" id="ao-inq-submit" style="margin-top:10px;width:100%;padding:11px;border-radius:10px;border:1px solid #d1d5db;background:#e5e7eb;color:#111827;font-size:13px;font-weight:600;cursor:pointer;">1:1 질문 등록하기</button>
+
+          ${myItems.length ? `
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:12.5px;font-weight:600;color:#cbd5e1;margin-bottom:8px;">내 1:1 질문 내역 (${myItems.length})</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${myItems.map(item => `
+                  <div style="padding:12px;border-radius:11px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                      <span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:#e5e7eb;color:#111827;">${escHtml(item.prefix)}</span>
+                      <span style="font-size:11px;font-weight:600;color:${item.reply ? '#6ee7b7' : '#94a3b8'};">${item.reply ? '회신·처리완료' : '확인대기'}</span>
+                    </div>
+                    <div style="font-size:13px;font-weight:600;color:#ffffff;margin-bottom:4px;">${escHtml(item.title)}</div>
+                    <div style="font-size:12.2px;color:#cbd5e1;line-height:1.55;white-space:pre-wrap;">${escHtml(item.body)}</div>
+                    <div style="font-size:11px;color:#64748b;margin-top:6px;">${escHtml(item.createdAt)}</div>
+                    ${item.reply ? `
+                      <div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.3);">
+                        <div style="font-size:11.5px;font-weight:600;color:#93c5fd;margin-bottom:3px;">관리자 회신 (${escHtml(item.repliedAt || '')})</div>
+                        <div style="font-size:12.2px;color:#f1f5f9;line-height:1.55;white-space:pre-wrap;">${escHtml(item.reply)}</div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="ao-bp-card" style="background:#ffffff;border-color:#e5e7eb;">
+          <div style="font-size:15px;font-weight:700;color:#111827;margin-bottom:10px;">자주묻는질문</div>
+          <div class="ao-faq-cat-tabs">
+            ${cats.map(c => `<button type="button" class="ao-faq-cat-tab ${c === aoFaqCat ? 'active' : ''}" data-ao-faq-cat="${escHtml(c)}">${escHtml(c)}</button>`).join('')}
+          </div>
+          <div>
+            ${(AO_FAQ_DATA[aoFaqCat] || []).map(item => `
+              <details class="ao-faq-item">
+                <summary><span>${escHtml(item.q)}</span>${chevDark}</summary>
+                <div class="ao-faq-ans">${escHtml(item.a)}</div>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('ao-inq-submit').onclick = () => {
+        const prefix = document.getElementById('ao-inq-prefix').value;
+        const title = document.getElementById('ao-inq-title').value.trim();
+        const body = document.getElementById('ao-inq-body').value.trim();
+        if (!title) return toast('질문 제목을 입력해 주세요.');
+        if (!body) return toast('질문 내용을 입력해 주세요.');
+        const sess = getSessionSafe();
+        const now = new Date();
+        const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const data = loadSupport();
+        data.inquiries.push({
+          id: 'ao_inq_' + Date.now(),
+          prefix,
+          title,
+          body,
+          author: (sess && (sess.name || sess.email)) || 'AI office 회원',
+          createdAt: stamp,
+          reply: '',
+          repliedAt: ''
+        });
+        saveSupport(data);
+        renderFaq();
+        toast('1:1 질문이 등록되어 관리방에 연동되었습니다.');
+      };
+
+      bodyEl.querySelectorAll('[data-ao-faq-cat]').forEach(btn => {
+        btn.onclick = () => { aoFaqCat = btn.dataset.aoFaqCat; renderFaq(); };
+      });
+    }
+
+    function renderAdminBoard() {
+      titleEl.textContent = '관리방';
+      const sup = loadSupport();
+      const filters = ['전체', ...AO_PREFIXES];
+      const allItems = sup.inquiries.slice().reverse();
+      const filtered = aoAdminFilter === '전체' ? allItems : allItems.filter(it => it.prefix === aoAdminFilter);
+      const pendingCount = allItems.filter(it => !it.reply).length;
+
+      bodyEl.innerHTML = `
+        <div class="ao-bp-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div style="font-size:15px;font-weight:600;color:#ffffff;">관리방</div>
+            <span style="font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:#e5e7eb;color:#111827;">확인대기 ${pendingCount}건</span>
+          </div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">회원들이 FAQ 1:1 질문에 남긴 문의·환불·이용권·불만 요청이 자동 집계되며 바로 회신할 수 있습니다.</div>
+
+          <div class="ao-faq-cat-tabs">
+            ${filters.map(f => `<button type="button" class="ao-faq-cat-tab ${f === aoAdminFilter ? 'active' : ''}" data-ao-adm-f="${escHtml(f)}">${escHtml(f)}</button>`).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div style="padding:36px 14px;text-align:center;color:#94a3b8;font-size:12.8px;background:rgba(255,255,255,0.03);border-radius:12px;">
+              해당 말머리로 접수된 회원 요청이 아직 없습니다.
+            </div>
+          ` : `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${filtered.map(item => `
+                <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:#e5e7eb;color:#111827;">${escHtml(item.prefix)}</span>
+                      <span style="font-size:11.5px;color:#cbd5e1;">${escHtml(item.author)}</span>
+                    </div>
+                    <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:${item.reply ? 'rgba(16,185,129,0.2)' : 'rgba(245,158,11,0.2)'};color:${item.reply ? '#6ee7b7' : '#fcd34d'};">${item.reply ? '회신·처리완료' : '확인대기'}</span>
+                  </div>
+                  <div style="font-size:13.5px;font-weight:600;color:#ffffff;margin-bottom:4px;">${escHtml(item.title)}</div>
+                  <div style="font-size:12.4px;color:#cbd5e1;line-height:1.55;white-space:pre-wrap;">${escHtml(item.body)}</div>
+                  <div style="font-size:11px;color:#64748b;margin-top:6px;">접수: ${escHtml(item.createdAt)}</div>
+                  ${item.reply ? `
+                    <div style="margin-top:8px;padding:9px 11px;border-radius:8px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.3);font-size:12px;">
+                      <div style="font-weight:600;color:#93c5fd;margin-bottom:2px;">등록된 회신 (${escHtml(item.repliedAt || '')})</div>
+                      <div style="white-space:pre-wrap;color:#f1f5f9;">${escHtml(item.reply)}</div>
+                    </div>
+                  ` : ''}
+                  <div style="display:flex;gap:6px;margin-top:10px;">
+                    <input type="text" data-ao-reply-input="${escHtml(item.id)}" value="${escHtml(item.reply || '')}" placeholder="회원에게 보낼 회신 내용을 입력하세요" style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.14);background:#0f1117;color:#f1f5f9;font-size:12.5px;outline:none;" />
+                    <button type="button" data-ao-reply-btn="${escHtml(item.id)}" style="padding:8px 14px;border-radius:9px;border:1px solid #d1d5db;background:#e5e7eb;color:#111827;font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0;">회신</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      bodyEl.querySelectorAll('[data-ao-adm-f]').forEach(btn => {
+        btn.onclick = () => { aoAdminFilter = btn.dataset.aoAdmF; renderAdminBoard(); };
+      });
+      bodyEl.querySelectorAll('[data-ao-reply-btn]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.aoReplyBtn;
+          const inp = bodyEl.querySelector(`[data-ao-reply-input="${id}"]`);
+          const text = (inp ? inp.value : '').trim();
+          if (!text) return toast('회신 내용을 입력해 주세요.');
+          const data = loadSupport();
+          const target = data.inquiries.find(x => x.id === id);
+          if (!target) return;
+          const now = new Date();
+          target.reply = text;
+          target.repliedAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          saveSupport(data);
+          renderAdminBoard();
+          toast('회신이 등록되어 회원의 FAQ 1:1 질문에 반영되었습니다.');
+        };
+      });
+    }
+
+    function isAdmin() {
+      const s = getSessionSafe();
+      if (!s) return false;
+      const email = String(s.email || '').trim().toLowerCase();
+      const name = String(s.name || '').trim().toLowerCase();
+      const prov = String(s.provider || '').trim().toLowerCase();
+      return email === 'admin' || email === '관리자' || name === 'admin' || name === '관리자' || prov === 'admin' || prov === '관리자';
+    }
+
+    function syncAdminMenu() {
+      const btn = document.getElementById('drawer-btn-admin');
+      if (btn) btn.style.display = isAdmin() ? 'flex' : 'none';
+    }
+
+    function open(tab) {
+      if (!pageEl) return;
+      if (tab === 'admin' && !isAdmin()) {
+        toast('개발자(관리자) 전용 메뉴입니다.');
+        return;
+      }
+      pageEl.classList.add('open');
+      pageEl.setAttribute('aria-hidden', 'false');
+      if (tab === 'profile') renderProfile();
+      else if (tab === 'subscription') renderSubscription();
+      else if (tab === 'admin') renderAdminBoard();
+      else renderFaq();
+    }
+
+    window.AoBaseSettings = { open, close: closePage, hasDeviceAccount, markDeviceAccount, showDeviceBlock, isAdmin, syncAdminMenu };
+    syncAdminMenu();
+
+    if (window.AoAiChat) {
+      window.AoAiChat.openFaq = () => open('faq');
+    }
+  })();
+  </script>
 
 </body>
 </html>
