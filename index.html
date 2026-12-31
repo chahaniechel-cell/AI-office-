@@ -2815,8 +2815,8 @@
       </div>
       <div class="space-y-2.5 text-[11.5px] text-[#c9cddb] leading-relaxed max-h-[55vh] overflow-y-auto pr-1">
         <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-          <div class="font-semibold text-white mb-1">1. 수집하는 정보 (최소 수집 원칙)</div>
-          <p class="text-[#9e9ea4]">핵심 기능은 로그인 없이 동작합니다. 선택형 로그인(Apple · Google) 이용 시에만 계정 식별자와 이메일(Apple 비공개 릴레이 포함)을 인증 목적으로 처리합니다.</p>
+          <div class="font-semibold text-white mb-1">1. 수집 항목 · 이용 목적 · 보관 및 파기</div>
+          <p class="text-[#9e9ea4]">• <strong>수집 항목:</strong> 아이디, 닉네임, 선택형 로그인(Apple·Google·카카오·휴대폰) 인증 식별자 및 기기 내 문서·필기 설정.<br>• <strong>이용 목적:</strong> 회원 식별, 맞춤형 문서·오피스 도구 제공, 이용권 관리.<br>• <strong>보관 및 파기:</strong> 모든 문서·필기 데이터는 외부 서버 및 외부 AI API로 전송되지 않고 기기 내 로컬 저장소 및 안전 저장소에만 보관되며, 회원 탈퇴 시 즉시 파기됩니다.</p>
         </div>
         <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
           <div class="font-semibold text-white mb-1">2. 기기 접근 권한 (모두 선택)</div>
@@ -7634,7 +7634,7 @@ AI 오피스 도우미가 연결되었습니다. 문서 요약·PDF 변환·전�
         toast('이전 구매 내역을 확인했습니다. 현재 상태: ' + (data.subscription.label || '무료 기본 이용 중'));
       };
       document.getElementById('ao-btn-eula').onclick = () => {
-        alert('[이용약관 (EULA)]\n\n1. AI office는 30일 단기 패스(₩4,300, 비갱신), 월간 구독(₩3,200/월), 연간 구독(₩30,700/년, 20% 할인) 요금제를 제공합니다.\n2. 자동 갱신 구독은 만료 24시간 전까지 스토어 설정에서 해지할 수 있습니다.\n3. 모든 문서·필기 데이터는 기기 내부에서만 처리됩니다.');
+        alert('[서비스 이용약관 (EULA)]\n\n제1조(목적) 본 약관은 AI office가 제공하는 통합 문서(PDF·HWP·HWPX·워드·엑셀) 열람·편집·필기·용량정리 및 생활 도구 서비스 이용 조건을 규정합니다.\n\n제2조(유료 이용권 · 정기 구독 및 자동 갱신) 무료 체험 이후 인앱 결제(Apple App Store / Google Play)를 통해 ① 단기 패스(30일 단기 패스 ₩4,300 · 자동결제 없는 1회성 비갱신 상품)와 ② 정기 구독(월간 ₩3,200 / 연간 ₩30,700 · 20% 할인)을 이용할 수 있습니다. 단기 패스는 결제 즉시 기간이 적용되며 만료 시 자동 결제되지 않고 현금 환급이 불가합니다. 월간·연간 구독은 기간 종료 최소 24시간 전 해지하지 않으면 동일 금액으로 자동 갱신되며, Apple ID 설정 또는 Google Play 정기 결제 메뉴에서 언제든 관리·해지할 수 있습니다.\n\n제3조(환불 및 구매 복원) 각 앱 마켓을 통해 결제된 상품의 환불은 Apple 고객지원(reportaproblem.apple.com) 및 Google Play 환불 정책을 따릅니다. 정기 구독 및 비소모성 이용권은 앱 내 [이전 구매 복원하기]로 복원할 수 있으며, 모든 문서·필기 데이터는 기기 내부에서만 처리되므로 기기 변경·앱 삭제 전 데이터 백업을 권장합니다.');
       };
       document.getElementById('ao-btn-privacy-info').onclick = () => {
         closePage();
